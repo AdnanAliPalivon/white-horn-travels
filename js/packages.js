@@ -66,7 +66,7 @@ window.PACKAGES = [
    "Personal porter (extra)"
   ],
   "price": 2650,
-  "priceNote": "Per person, 2-4 sharing. Solo trekker about USD 3,600 (one person pays for the whole crew). Permit fees change often; final price confirmed at booking.",
+  "priceNote": "2-4 sharing. Solo trekker about USD 3,600 (one person pays for the whole crew). Permit fees change often; final price confirmed at booking.",
   "media": [
    "k2-base-camp",
    "baltoro-concordia"
@@ -141,7 +141,7 @@ window.PACKAGES = [
    "Extra nights caused by weather, flight cancellations or landslides"
   ],
   "price": 2950,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 3,950. If the pass is closed by weather or snow, we return via the Baltoro and refund the rope fee.",
+  "priceNote": "2-4 sharing. Solo about USD 3,950. If the pass is closed by weather or snow, we return via the Baltoro and refund the rope fee.",
   "media": [
    "baltoro-concordia",
    "k2-base-camp",
@@ -210,7 +210,7 @@ window.PACKAGES = [
    "Extra nights caused by weather, flight cancellations or landslides"
   ],
   "price": 2250,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 3,000. Shimshali guides and porters.",
+  "priceNote": "2-4 sharing. Solo about USD 3,000. Shimshali guides and porters.",
   "media": [
    "shimshal-pass",
    "shimshal-valley",
@@ -271,7 +271,7 @@ window.PACKAGES = [
    "Extra nights caused by weather, flight cancellations or landslides"
   ],
   "price": 1590,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 2,100.",
+  "priceNote": "2-4 sharing. Solo about USD 2,100.",
   "media": [
    "nangma-hushe",
    "baltistan-culture"
@@ -324,7 +324,7 @@ window.PACKAGES = [
    "Flights Islamabad-Gilgit"
   ],
   "price": 690,
-  "priceNote": "Per person, 2-4 sharing, from Gilgit. Solo about USD 950.",
+  "priceNote": "2-4 sharing, from Gilgit. Solo about USD 950.",
   "media": [
    "rakaposhi",
    "nagar-hopar"
@@ -377,7 +377,7 @@ window.PACKAGES = [
    "Flights Islamabad-Gilgit"
   ],
   "price": 720,
-  "priceNote": "Per person, 2-4 sharing, from Gilgit. Solo about USD 1,000 (the jeep is charged per vehicle).",
+  "priceNote": "2-4 sharing, from Gilgit. Solo about USD 1,000 (the jeep is charged per vehicle).",
   "media": [
    "nanga-parbat",
    "fairy-meadows"
@@ -435,7 +435,7 @@ window.PACKAGES = [
    "Flights to and from Skardu"
   ],
   "price": 1150,
-  "priceNote": "Per person, 2-4 sharing, from Skardu. Solo about USD 1,550. Add USD 250 for Islamabad-Skardu return flights.",
+  "priceNote": "2-4 sharing, from Skardu. Solo about USD 1,550. Add USD 250 for Islamabad-Skardu return flights.",
   "media": [
    "skardu",
    "baltistan-culture",
@@ -494,7 +494,7 @@ window.PACKAGES = [
    "Flights to and from Skardu"
   ],
   "price": 1150,
-  "priceNote": "Per person, 2-4 sharing, from Skardu. Solo about USD 1,550. Add USD 250 for flights from Islamabad. Hushe valley may need a trekking permit.",
+  "priceNote": "2-4 sharing, from Skardu. Solo about USD 1,550. Add USD 250 for flights from Islamabad. Hushe valley may need a trekking permit.",
   "media": [
    "nangma-hushe",
    "baltoro-concordia",
@@ -554,7 +554,7 @@ window.PACKAGES = [
    "Flights Islamabad-Gilgit"
   ],
   "price": 790,
-  "priceNote": "Per person, 2-4 sharing, from Gilgit. Solo about USD 1,250 (private car).",
+  "priceNote": "2-4 sharing, from Gilgit. Solo about USD 1,250 (private car).",
   "media": [
    "hunza-valley",
    "attabad-lake",
@@ -613,7 +613,7 @@ window.PACKAGES = [
    "Flights to and from Skardu"
   ],
   "price": 790,
-  "priceNote": "Per person, 2-4 sharing, from Skardu. Solo about USD 1,200. Deosai is a day trip: camps and hotels inside the park were banned from the 2026 season.",
+  "priceNote": "2-4 sharing, from Skardu. Solo about USD 1,200. Deosai is a day trip: camps and hotels inside the park were banned from the 2026 season.",
   "media": [
    "shangrila-lake",
    "skardu",
@@ -682,7 +682,7 @@ window.PACKAGES = [
    "Extra nights caused by weather, flight cancellations or landslides"
   ],
   "price": 1890,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 2,800. In April-May and October we swap Fairy Meadows and Deosai for Nagar and Khaplu.",
+  "priceNote": "2-4 sharing. Solo about USD 2,800. In April-May and October we swap Fairy Meadows and Deosai for Nagar and Khaplu.",
   "media": [
    "fairy-meadows",
    "hunza-valley",
@@ -742,7 +742,7 @@ window.PACKAGES = [
    "Extra nights caused by weather, flight cancellations or landslides"
   ],
   "price": 790,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 1,150. Works well as an add-on before or after a northern tour. Swat/Malakand security: check FCDO advice and police registration before each trip.",
+  "priceNote": "2-4 sharing. Solo about USD 1,150. Works well as an add-on before or after a northern tour. Swat/Malakand security: check FCDO advice and police registration before each trip.",
   "media": [
    "taxila",
    "swat-buddhist"
@@ -801,7 +801,7 @@ window.PACKAGES = [
    "Flights Islamabad-Gilgit"
   ],
   "price": 950,
-  "priceNote": "Per person, 2-4 sharing, from Gilgit. Solo about USD 1,400. Shimshal Pamir summer pastures extension: +5 days, about +USD 700 (trek crew and camping).",
+  "priceNote": "2-4 sharing, from Gilgit. Solo about USD 1,400. Shimshal Pamir summer pastures extension: +5 days, about +USD 700 (trek crew and camping).",
   "media": [
    "upper-hunza-wakhi",
    "gulmit",
@@ -858,7 +858,7 @@ window.PACKAGES = [
    "Extra nights caused by weather, flight cancellations or landslides"
   ],
   "price": 1190,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 1,700. Festival departures +USD 200 (guesthouses fill up). Chitral flights are often cancelled: road backup adds 1-2 days. Foreigners register with police in Chitral; a police escort may be assigned. FCDO advises against travel on the N45 road to Chitral: fly where possible.",
+  "priceNote": "2-4 sharing. Solo about USD 1,700. Festival departures +USD 200 (guesthouses fill up). Chitral flights are often cancelled: road backup adds 1-2 days. Foreigners register with police in Chitral; a police escort may be assigned. FCDO advises against travel on the N45 road to Chitral: fly where possible.",
   "media": [
    "kalash-valleys",
    "chitral"
@@ -916,7 +916,7 @@ window.PACKAGES = [
    "Flights"
   ],
   "price": 1150,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 1,700. Add the Lahore add-on for a 12-day trip.",
+  "priceNote": "2-4 sharing. Solo about USD 1,700. Add the Lahore add-on for a 12-day trip.",
   "media": [
    "hunza-valley",
    "baltistan-culture",
@@ -965,7 +965,7 @@ window.PACKAGES = [
    "Transport to Lahore"
   ],
   "price": 390,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 600. Add-on to any tour.",
+  "priceNote": "2-4 sharing. Solo about USD 600. Add-on to any tour.",
   "media": [
    "lahore"
   ],
@@ -1034,7 +1034,7 @@ window.PACKAGES = [
    "Personal climbing gear (boots, crampons, harness; rental possible)"
   ],
   "price": 2590,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 3,600. Summit not guaranteed.",
+  "priceNote": "2-4 sharing. Solo about USD 3,600. Summit not guaranteed.",
   "media": [
    "minglik-sar-shimshal-peaks",
    "shimshal-pass"
@@ -1095,7 +1095,7 @@ window.PACKAGES = [
    "Personal climbing gear"
   ],
   "price": 3290,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 4,500. Peaks under 6,500 m have usually been royalty-free; second peak may lie in a border zone needing extra clearance.",
+  "priceNote": "2-4 sharing. Solo about USD 4,500. Peaks under 6,500 m have usually been royalty-free; second peak may lie in a border zone needing extra clearance.",
   "media": [
    "minglik-sar-shimshal-peaks",
    "shimshal-pass",
@@ -1161,7 +1161,7 @@ window.PACKAGES = [
    "Extra nights caused by weather, flight cancellations or landslides"
   ],
   "price": 2190,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 2,900. Yak hire is set with Shimshal herders each season.",
+  "priceNote": "2-4 sharing. Solo about USD 2,900. Yak hire is set with Shimshal herders each season.",
   "media": [
    "yaks",
    "shimshal-valley",
@@ -1224,7 +1224,7 @@ window.PACKAGES = [
    "Camera gear and drone (drones need a permit)"
   ],
   "price": 2290,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 3,100. Sightings, especially of snow leopard, are not guaranteed.",
+  "priceNote": "2-4 sharing. Solo about USD 3,100. Sightings, especially of snow leopard, are not guaranteed.",
   "media": [
    "wildlife-ibex",
    "wildlife-blue-sheep",
@@ -1283,7 +1283,7 @@ window.PACKAGES = [
    "Drone use (not allowed without permit)"
   ],
   "price": 990,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 1,500. From 2026 there are no camps inside Deosai, so we base outside the park and drive in early; camping only if the Wildlife Department allows it.",
+  "priceNote": "2-4 sharing. Solo about USD 1,500. From 2026 there are no camps inside Deosai, so we base outside the park and drive in early; camping only if the Wildlife Department allows it.",
   "media": [
    "wildlife-brown-bear",
    "wildlife-marmot",
@@ -1340,7 +1340,7 @@ window.PACKAGES = [
    "Flights Islamabad-Gilgit"
   ],
   "price": 1090,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 1,600. Winter snow leopard version (Dec-Mar): from USD 1,390, sightings not guaranteed.",
+  "priceNote": "2-4 sharing. Solo about USD 1,600. Winter snow leopard version (Dec-Mar): from USD 1,390, sightings not guaranteed.",
   "media": [
    "wildlife-marco-polo-sheep",
    "wildlife-ibex",
@@ -1395,7 +1395,7 @@ window.PACKAGES = [
    "Flights Islamabad-Gilgit"
   ],
   "price": 590,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 900. Species list for Naltar to be confirmed with a local naturalist.",
+  "priceNote": "2-4 sharing. Solo about USD 900. Species list for Naltar to be confirmed with a local naturalist.",
   "media": [
    "naltar",
    "wildlife-golden-eagle-birds"
@@ -1449,7 +1449,7 @@ window.PACKAGES = [
    "Flights Islamabad-Gilgit (spring flights are often cancelled; keep a spare day)"
   ],
   "price": 850,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 1,300. Add Skardu for +3 days, about +USD 350.",
+  "priceNote": "2-4 sharing. Solo about USD 1,300. Add Skardu for +3 days, about +USD 350.",
   "media": [
    "hunza-blossom",
    "hunza-valley"
@@ -1507,7 +1507,7 @@ window.PACKAGES = [
    "Drone permits"
   ],
   "price": 990,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 1,450. Add Skardu, Shigar and Khaplu for +3 days, about +USD 450.",
+  "priceNote": "2-4 sharing. Solo about USD 1,450. Add Skardu, Shigar and Khaplu for +3 days, about +USD 450.",
   "media": [
    "hunza-autumn",
    "passu-cones"
@@ -1563,7 +1563,7 @@ window.PACKAGES = [
    "Ski hire and lessons"
   ],
   "price": 720,
-  "priceNote": "Per person, 2-4 sharing. Solo about USD 1,100. For a winter festival in Kalash (Chaumos, mid December) see the Kalash tour.",
+  "priceNote": "2-4 sharing. Solo about USD 1,100. For a winter festival in Kalash (Chaumos, mid December) see the Kalash tour.",
   "media": [
    "hunza-winter",
    "khunjerab-pass"

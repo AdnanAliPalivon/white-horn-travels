@@ -41,6 +41,8 @@ def clean(v):
     return v.strip()
 pk = [{k: clean(x) for k, x in p.items()} for p in pk]
 for p in pk:
+    p['priceNote'] = re.sub(r'^Per person,\s*', '', p.get('priceNote', ''))
+for p in pk:
     p['media'] = MEDIA.get(p['id'], ['fallback'])
     p.setdefault('icon', ICON.get(p['cat'], '🏔'))
     p['where'] = ' · '.join(p['places'][:4])
