@@ -1,0 +1,18 @@
+[
+  {
+    "file": "01.jpg",
+    "title": "Pamir lake.jpg",
+    "author": "Parvaiz Amin",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pamir_lake.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "file": "02.jpg",
+    "title": "Standing at Zardgarben.jpg",
+    "author": "Sikander Ali Khan",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Standing_at_Zardgarben.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+]
