@@ -448,3 +448,139 @@ footer .logo{color:#fff;margin-bottom:16px}
   .kv b{font-size:.88rem}
 }
 @keyframes nudge{50%{transform:translateX(5px)}}
+
+/* ============================================================
+   POLISH & MOTION
+   Apple HIG: clear focus, 44px targets, balanced type, restraint.
+   Motion: short ease-out, transform/opacity only, press feedback,
+   staggered reveals, hover only on real pointers, reduced-motion safe.
+   ============================================================ */
+:root{
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --ease-spring:cubic-bezier(.34,1.36,.64,1);
+  --dur-fast:160ms;--dur:260ms;--dur-slow:700ms;
+  --shadow:0 1px 2px rgba(22,32,26,.06),0 8px 20px -6px rgba(22,32,26,.14),0 28px 56px -24px rgba(22,32,26,.28);
+  --shadow-sm:0 1px 2px rgba(22,32,26,.05),0 6px 16px -8px rgba(22,32,26,.2);
+}
+html{-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+::selection{background:var(--lime);color:var(--ink)}
+section[id],div[id="treks"]{scroll-margin-top:96px}
+h1,h2,h3,h4,.story-text{text-wrap:balance}
+p,li,summary{text-wrap:pretty}
+.price,.stat strong,.hero-facts strong,.tcard .row b,.kv b,.step .n{font-variant-numeric:tabular-nums}
+a,button,summary,input,select,textarea{touch-action:manipulation}
+
+/* keyboard focus — visible, never on mouse click */
+:focus{outline:none}
+:focus-visible{outline:2.5px solid var(--lime-d);outline-offset:3px;border-radius:12px}
+.btn:focus-visible,.tab:focus-visible,.menu-btn:focus-visible{outline-offset:4px;border-radius:99px}
+.dest :focus-visible,.hero :focus-visible,.enquire :focus-visible,.banner :focus-visible{outline-color:var(--lime)}
+
+/* minimum tap sizes */
+.tab{min-height:40px}
+.link-arrow{min-height:44px}
+.faq summary{min-height:44px;align-items:center}
+
+/* --- reveal: shorter travel, soft blur, staggered via --d --- */
+.rv{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out),filter var(--dur-slow) var(--ease-out);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none;filter:none}
+
+/* --- hero entrance sequence --- */
+.hero-bg{animation:heroZoom 2.4s var(--ease-out) both}
+@keyframes heroZoom{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:scale(1.04)}}
+.hero h1>*,.hero h1{animation:none}
+.hero .lead,.hero-cta{animation:rise2 .9s var(--ease-out) backwards}
+.hero h1{animation:rise2 .9s var(--ease-out) .1s backwards}
+.hero .lead{animation-delay:.25s}
+.hero-cta{animation-delay:.38s}
+.hero-word{animation:wordIn 1.6s var(--ease-out) backwards}
+@keyframes rise2{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}
+@keyframes wordIn{from{opacity:0;letter-spacing:.12em}}
+.hero h1 .script{display:inline-block;animation:scriptIn 1s var(--ease-spring) .55s backwards}
+@keyframes scriptIn{from{opacity:0;transform:rotate(-8deg) translateY(10px) scale(.92)}to{opacity:1;transform:rotate(-3deg)}}
+.hero-card{animation:cardIn 1.1s var(--ease-out) .35s backwards}
+@keyframes cardIn{from{opacity:0;transform:rotate(6deg) translateY(40px) scale(.94)}to{opacity:1;transform:rotate(2deg)}}
+
+/* --- buttons: press feedback, arrow motion --- */
+.btn,.tab,.rail-btn,.menu-btn,.modal-close,.go,.link-arrow i{transition:transform var(--dur-fast) var(--ease-out),background-color var(--dur) var(--ease-out),color var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out)}
+.btn:active,.tab:active,.menu-btn:active,.modal-close:active{transform:scale(.96)}
+.rail-btn:active{transform:scale(.92)}
+.btn .arr{transition:transform var(--dur) var(--ease-spring)}
+.btn-lime{box-shadow:0 6px 18px -8px rgba(160,180,40,.7)}
+
+/* --- cards: lift only where hover exists; press on touch --- */
+.tcard,.vcard,.dcard,.why-item,.step,.season,.info-card{transition:transform var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out)}
+.tcard:active,.vcard:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){
+  .tcard:hover{transform:translateY(-6px)}
+  .vcard:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .why-item:hover,.step:hover,.season:hover,.info-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:hover:active{transform:scale(.96)}
+  .rail-btn:hover{transform:scale(1.08)}
+}
+@media (hover:none){
+  .tcard:hover,.vcard:hover,.hero-card:hover{transform:none}
+  .tcard:hover img,.dcard:hover img,.gallery figure:hover img{transform:none}
+  .tcard:hover .more{max-height:0;margin:0}
+}
+
+/* --- images fade in once loaded (no pop-in) --- */
+img.fade{opacity:0;transition:opacity .6s var(--ease-out),transform .8s var(--ease-out)}
+img.fade.ld{opacity:1}
+
+/* --- nav: hides on scroll down, returns on scroll up --- */
+.nav{transition:inset .35s var(--ease-out),transform .45s var(--ease-out)}
+.nav.away{transform:translateY(-130%)}
+.nav-inner{transition:background-color .35s var(--ease-out),color .35s var(--ease-out),box-shadow .35s var(--ease-out),border-color .35s}
+.nav-links.open{animation:menuIn var(--dur) var(--ease-out)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+
+/* --- modal: enter & exit --- */
+.modal.open{animation:fade var(--dur) var(--ease-out)}
+.modal-box{animation:pop .42s var(--ease-out)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.modal.closing{animation:fadeOut .22s var(--ease-in-out) forwards}
+.modal.closing .modal-box{animation:popOut .22s var(--ease-in-out) forwards}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes popOut{to{opacity:0;transform:translateY(16px) scale(.98)}}
+.itin li{animation:rise2 .5s var(--ease-out) both;animation-delay:calc(var(--i,0) * 45ms + 150ms)}
+.modal-close{box-shadow:var(--shadow-sm)}
+@media (max-width:860px){
+  .modal-box{animation:sheet .42s var(--ease-out)}
+  .modal.closing .modal-box{animation:sheetOut .26s var(--ease-in-out) forwards}
+  .modal-box::before{content:"";position:absolute;z-index:3;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:9px;background:rgba(255,255,255,.75)}
+  .modal-box.dragging{transition:none}
+}
+@keyframes sheetOut{to{transform:translateY(100%)}}
+
+/* --- FAQ: smooth open --- */
+.faq details p{animation:none}
+.faq details.opening p{animation:rise2 .35s var(--ease-out)}
+.faq summary::after{transition:transform var(--dur) var(--ease-spring),background-color var(--dur)}
+@media (hover:hover){.faq summary:hover::after{background:var(--lime-d)}}
+
+/* --- form: focus glow & success tick --- */
+.enquire input,.enquire select,.enquire textarea{transition:border-color var(--dur) var(--ease-out),background-color var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out)}
+.enquire input:focus,.enquire select:focus,.enquire textarea:focus{box-shadow:0 0 0 4px rgba(214,232,106,.18)}
+.enquire .shake{animation:shake .4s var(--ease-out)}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.form-msg.ok{display:flex;gap:10px;align-items:center}
+.form-msg.ok::before{content:"✓";flex:0 0 26px;height:26px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-weight:800;animation:tick .5s var(--ease-spring)}
+@keyframes tick{from{transform:scale(0)}}
+
+/* --- sticky CTA springs in --- */
+.m-cta{transition:transform .5s var(--ease-spring)}
+.m-cta:active{transform:scale(.98)}
+
+/* --- tab change: list fades --- */
+#allTrips.swap{opacity:0;transform:translateY(6px);transition:opacity .18s var(--ease-out),transform .18s var(--ease-out)}
+#allTrips{transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}
+
+/* --- reduced motion: keep everything, drop the movement --- */
+@media (prefers-reduced-motion:reduce){
+  .rv{filter:none}
+  img.fade{opacity:1}
+  .nav.away{transform:none}
+}

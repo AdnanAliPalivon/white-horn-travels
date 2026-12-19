@@ -51,9 +51,15 @@
     </article>`;
   $('#vtrips').innerHTML = D.volunteer.map(t => lcard(t, true)).join('');
   const renderAll = f => {
+    const wrap = $('#allTrips');
+    if (wrap.children.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) { wrap.classList.add('swap'); setTimeout(() => { wrap.classList.remove('swap'); draw(f); }, 180); }
+    else draw(f);
+  };
+  const draw = f => {
     const list = D.tours.filter(t => f === 'all' || t.cat === f || t.diff === f || (f === 'hard' && t.diff === 'very-hard'));
     $('#allTrips').innerHTML = list.map(t => lcard(t)).join('');
-    observe();
+    $('#allTrips').scrollLeft = 0;
+    observe(); fadeImgs($('#allTrips'));
   };
   $$('#tabs .tab').forEach(b => b.onclick = () => {
     $$('#tabs .tab').forEach(x => x.classList.toggle('on', x === b));
@@ -110,10 +116,24 @@
         </div>
         <p class="note">Prices are a guide only and change with group size, season and hotel choice. Write to us for an exact quote.</p>
       </div>`;
+    $$('.itin li', box).forEach((li, i) => li.style.setProperty('--i', i));
+    fadeImgs(box);
     modal.classList.add('open'); document.body.style.overflow = 'hidden';
     $('.modal-close', box).focus();
   };
-  const close = () => { modal.classList.remove('open'); document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const close = () => {
+    if (!modal.classList.contains('open') || modal.classList.contains('closing')) return;
+    const done = () => { modal.classList.remove('open', 'closing'); box.style.transform = ''; document.body.style.overflow = ''; lastFocus && lastFocus.focus(); };
+    if (reduce) return done();
+    modal.classList.add('closing'); setTimeout(done, 240);
+  };
+  /* drag the sheet down to close (phones) */
+  let dragY = null, dy = 0;
+  box.addEventListener('pointerdown', e => { if (innerWidth > 860 || !e.target.closest('.modal-hero') || e.target.closest('.modal-close')) return; dragY = e.clientY; dy = 0; box.classList.add('dragging'); box.setPointerCapture(e.pointerId); });
+  box.addEventListener('pointermove', e => { if (dragY === null) return; dy = Math.max(0, e.clientY - dragY); box.style.transform = `translateY(${dy}px)`; });
+  const endDrag = () => { if (dragY === null) return; dragY = null; box.classList.remove('dragging'); if (dy > 110) close(); else { box.style.transition = 'transform .35s cubic-bezier(.23,1,.32,1)'; box.style.transform = ''; setTimeout(() => box.style.transition = '', 360); } };
+  box.addEventListener('pointerup', endDrag); box.addEventListener('pointercancel', endDrag);
   document.addEventListener('click', e => {
     const c = e.target.closest('[data-id]'); if (c) { open(c.dataset.id); return; }
     if (e.target.closest('.modal-close') || e.target === modal) close();
@@ -126,8 +146,15 @@
   const nav = $('#nav');
   const mb = $('#menuBtn'), links = $('#navLinks');
   const mCta = $('#mCta'), contact = $('#contact');
+  let lastY = scrollY;
   const onScroll = () => {
-    nav.classList.toggle('scrolled', scrollY > 40);
+    const y = scrollY;
+    nav.classList.toggle('scrolled', y > 40);
+    /* hide the bar while reading down, bring it back on the way up */
+    if (!links.classList.contains('open')) nav.classList.toggle('away', y > 500 && y > lastY + 4 ? true : y < lastY - 4 ? false : nav.classList.contains('away'));
+    lastY = y;
+    /* safety net: anything already on screen is shown, even if the observer was slow */
+    if (!onScroll.t) onScroll.t = setTimeout(() => { onScroll.t = 0; $$('.rv:not(.in)').forEach(e => { if (e.getBoundingClientRect().top < innerHeight - 40) e.classList.add('in'); }); }, 250);
     const c = contact.getBoundingClientRect();
     mCta.classList.toggle('show', scrollY > innerHeight * .8 && !(c.top < innerHeight && c.bottom > 0) && !links.classList.contains('open'));
   };
@@ -139,20 +166,60 @@
   $('#enqForm').addEventListener('submit', e => {
     e.preventDefault();
     const f = e.target, msg = $('#formMsg');
-    if (!f.name.value.trim() || !f.email.checkValidity() || !f.email.value) { msg.textContent = 'Please add your name and a valid email.'; return; }
+    msg.classList.remove('ok');
+    if (!f.name.value.trim() || !f.email.checkValidity() || !f.email.value) {
+      msg.textContent = 'Please add your name and a valid email.';
+      const bad = !f.name.value.trim() ? f.name : f.email;
+      bad.classList.remove('shake'); void bad.offsetWidth; bad.classList.add('shake'); bad.focus();
+      return;
+    }
     const body = `Name: ${f.name.value}\nEmail: ${f.email.value}\nWhatsApp: ${f.phone.value}\nTrip: ${f.trip.value || 'Not sure yet'}\nWhen: ${f.month.value}\nTravellers: ${f.people.value}\n\n${f.msg.value}`;
     location.href = `mailto:${D.contactEmail}?subject=${encodeURIComponent('Trip enquiry: ' + (f.trip.value || 'General'))}&body=${encodeURIComponent(body)}`;
-    msg.textContent = 'Thank you! Your email app should open with your message ready to send.';
+    msg.textContent = 'Thank you! Your email app should open with your message ready to send.'; msg.classList.add('ok');
   });
 
   /* ---------- reveal on scroll ---------- */
   let io;
   function observe() {
     if (!('IntersectionObserver' in window)) { $$('.rv').forEach(e => e.classList.add('in')); return; }
-    io = io || new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .12, rootMargin: '0px 0px -40px' });
+    /* items that enter together appear one after another (70ms apart) */
+    io = io || new IntersectionObserver(es => es.filter(en => en.isIntersecting).forEach((en, i) => {
+      en.target.style.setProperty('--d', Math.min(i, 6) * 70 + 'ms');
+      en.target.classList.add('in'); io.unobserve(en.target);
+      /* in a swipe row, reveal the whole row so a fast flick never shows an empty card */
+      const row = en.target.parentElement;
+      if (row && getComputedStyle(row).overflowX === 'auto') [...row.children].filter(c => c.classList.contains('rv') && !c.classList.contains('in')).forEach((c, j) => { c.style.setProperty('--d', (j + 1) * 70 + 'ms'); c.classList.add('in'); io.unobserve(c); });
+      en.target.addEventListener('transitionend', () => en.target.style.removeProperty('--d'), { once: true });
+    }), { threshold: .12, rootMargin: '0px 0px -40px' });
     $$('.rv:not(.in)').forEach(e => io.observe(e));
   }
   renderAll('all');
+  fadeImgs(document);
+
+  /* ---------- images fade in when loaded ---------- */
+  function fadeImgs(root) {
+    $$('.tcard img, .vcard img, .dcard img, .gallery img, .story-media img, .why-photo img, .enquire .img img, .modal-hero img', root).forEach(img => {
+      if (img.classList.contains('fade')) return;
+      img.classList.add('fade');
+      const on = () => img.classList.add('ld');
+      img.complete && img.naturalWidth ? on() : img.addEventListener('load', on, { once: true });
+      img.addEventListener('error', on, { once: true });
+    });
+  }
+
+  /* ---------- numbers count up when they come into view ---------- */
+  const counters = $$('.hero-facts strong, .stat strong');
+  const cio = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return; cio.unobserve(en.target);
+    const el = en.target, txt = el.textContent, m = txt.match(/[\d,]+/); if (!m || reduce) return;
+    const end = +m[0].replace(/,/g, ''), pre = txt.slice(0, m.index), suf = txt.slice(m.index + m[0].length), t0 = performance.now(), dur = 1400;
+    const tick = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = pre + Math.round(end * e).toLocaleString('en-US') + suf; if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), { threshold: .6 });
+  counters.forEach(c => cio.observe(c));
+
+  /* ---------- FAQ opens smoothly ---------- */
+  $$('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open && !reduce) { d.classList.remove('opening'); void d.offsetWidth; d.classList.add('opening'); } }));
 
   /* ---------- hero video: pause when offscreen, respect reduced motion ---------- */
   const vids = $$('.hero video');
