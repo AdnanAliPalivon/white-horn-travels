@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silk Peaks — Tours, Treks & Nature Volunteer Trips in Gilgit-Baltistan</title>
+<meta name="description" content="Small-group tours, treks and nature volunteer trips in Hunza, Skardu, K2 and across Gilgit-Baltistan, Pakistan — run by local guides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%235c7a3e'/%3E%3Cpath d='M6 29l9-13 5 7 4-5 10 11z' fill='%23d6e86a'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- top bar -->
+<div class="topbar">
+  <div class="wrap">
+    <div><span>💬 WhatsApp +92 300 000 0000</span><span class="hide-sm">📍 Karimabad, Hunza · Gilgit-Baltistan</span></div>
+    <div><span class="hide-sm">✉️ hello@silkpeaks.example</span><span>🇵🇰 Local team since day one</span></div>
+  </div>
+</div>
+
+<!-- nav -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo" aria-label="Silk Peaks home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 28l8.5-12 5 7 4-5.5L33 28z" fill="#d6e86a"/><path d="M15.5 16l2.2 3.1-1.6-.6-1.4 1.4z" fill="#fff"/></svg>
+      <div>Silk Peaks<small>Gilgit-Baltistan</small></div>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#tours">Tours</a>
+      <a href="#treks">Treks</a>
+      <a href="#volunteer">Nature Volunteer Trips</a>
+      <a href="#places">Places</a>
+      <a href="#plan">Plan Your Trip</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-lime book">Book a trip <span class="arr">↘</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero torn">
+  <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
+    <source src="assets/video/hunza-autumn.mp4" type="video/mp4">
+  </video>
+  <div class="hero-word" aria-hidden="true">Karakoram</div>
+  <div class="wrap hero-grid">
+    <div class="rv">
+      <h1>Travel to the
+        <span class="script">roof of the world,</span>
+        with people who live here.</h1>
+      <p class="lead">Hunza in autumn gold, the road to K2, wildflower meadows at Fairy Meadows and Deosai. Small-group tours and treks across Gilgit-Baltistan, led by local guides.</p>
+      <div class="hero-cta">
+        <a href="#tours" class="btn btn-lime">Explore trips <span class="arr">↘</span></a>
+        <a href="#volunteer" class="btn btn-ghost">Travel & help nature</a>
+      </div>
+    </div>
+    <a href="#tours" class="hero-card rv" aria-label="Hunza Valley autumn tour">
+      <div class="vwrap">
+        <video autoplay muted loop playsinline poster="assets/img/hero-poster.jpg"><source src="assets/video/hunza-autumn.mp4" type="video/mp4"></video>
+        <span class="pin">📍 Hunza Valley</span>
+      </div>
+      <div class="meta"><div><b>Hunza Autumn Colours</b><small>Late Oct – mid Nov</small></div><span class="go">→</span></div>
+    </a>
+    <div class="glass hero-facts rv">
+      <div><strong>5</strong><span>of the world's 14 peaks over 8,000 m are in Gilgit-Baltistan</span></div>
+      <div><strong>8,611</strong><span>metres — K2, the second-highest mountain on Earth</span></div>
+      <div><strong>4,693</strong><span>metres — Khunjerab Pass, one of the highest paved border crossings</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- TRIP ROWS -->
+<section id="tours" class="wrap" style="padding-top:40px">
+  <div class="prog-row rv">
+    <div class="prog-intro">
+      <h3><span class="script">Signature</span>Tours</h3>
+      <p>Valleys, forts, lakes and mountain roads. Comfortable hotels, a private vehicle and a local guide. No hiking needed.</p>
+      <a href="#all" class="link-arrow" data-filter="tour"><i>→</i>See all tours</a>
+    </div>
+    <div class="rail-wrap"><div class="rail" id="railTours"></div></div>
+  </div>
+  <div class="prog-row rv" id="treks">
+    <div class="prog-intro">
+      <h3><span class="script">Treks &</span>Expeditions</h3>
+      <p>From easy day walks to the full K2 Base Camp trek. With experienced guides, cooks and well-paid porters.</p>
+      <a href="#all" class="link-arrow" data-filter="trek"><i>→</i>See all treks</a>
+    </div>
+    <div class="rail-wrap"><div class="rail" id="railTreks"></div></div>
+  </div>
+  <div class="prog-row rv">
+    <div class="prog-intro">
+      <h3><span class="script">Seasons &</span>Special Trips</h3>
+      <p>Cherry blossom, autumn gold, snowy winters, honeymoons, family holidays and photography trips.</p>
+      <a href="#all" class="link-arrow" data-filter="season"><i>→</i>See all special trips</a>
+    </div>
+    <div class="rail-wrap"><div class="rail" id="railSeason"></div></div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="pad">
+  <div class="wrap story">
+    <div class="rv">
+      <span class="eyebrow">Our story</span>
+      <p class="story-text">We grew up under these mountains. <em>We know which road opens in May, which family bakes the best apricot cake, and where the light falls on Rakaposhi at dawn.</em> We'd love to show you.</p>
+      <a href="#why" class="btn btn-dark">Why travel with us <span class="arr">↘</span></a>
+    </div>
+    <div class="story-media rv">
+      <div class="ph ph1"><img src="assets/img/team-k2-selfie.jpg" alt="Our guide with travellers at K2 Base Camp" loading="lazy"></div>
+      <div class="ph ph2"><img src="assets/img/camp-lunch.jpg" alt="Team lunch on the Baltoro Glacier" loading="lazy"></div>
+      <div class="stat s1"><strong>12</strong><span>guests at most, per group</span></div>
+      <div class="stat s2"><strong>100%</strong><span>local guides, cooks & porters</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER BANNER -->
+<section class="banner torn">
+  <img src="assets/img/shepherd-flock.jpg" alt="Herders and their flock below the peaks" loading="lazy">
+  <div class="wrap rv">
+    <h2 class="h-display">Travel & Help Nature<span class="script">in Hunza</span></h2>
+    <p>Join a small team that helps count snow leopards, birds and butterflies. You don't need any experience: we teach you everything on day one. What you record goes to the people protecting these valleys.</p>
+    <a href="#volunteer" class="btn btn-lime">See nature volunteer trips <span class="arr">↘</span></a>
+  </div>
+  <div class="badge-stamp">Hunza<b>Nature Team</b>Karakoram</div>
+</section>
+
+<!-- VOLUNTEER SECTION -->
+<section id="volunteer" class="pad">
+  <div class="wrap">
+    <div class="vol-head rv">
+      <div>
+        <span class="eyebrow">Nature Volunteer Trips · Hunza</span>
+        <h2 class="section-title" style="margin-top:16px"><span class="script">A holiday that helps.</span>Help count wildlife in Hunza.</h2>
+      </div>
+      <p class="lead">These trips are not normal holidays: you come to work, gently. You'll walk with a local guide and a nature expert, set up wildlife cameras, count birds, record butterflies and photograph glaciers. Real people use these records to look after Hunza's wildlife. <b>No experience needed.</b></p>
+    </div>
+
+    <h3 class="rv" style="font-size:1.1rem;margin-bottom:18px">How it works</h3>
+    <div class="steps">
+      <div class="step rv"><div class="n">01</div><h4>Pick a trip</h4><p>Choose the animal, bird or place you care about, and dates that suit you.</p></div>
+      <div class="step rv"><div class="n">02</div><h4>Book your place</h4><p>A small deposit holds your spot. We send a kit list and some easy reading before you come.</p></div>
+      <div class="step rv"><div class="n">03</div><h4>Learn, then help</h4><p>On day one our guide and nature expert teach you everything. Then you join the team outdoors each day.</p></div>
+      <div class="step rv"><div class="n">04</div><h4>See what you found</h4><p>We share the results on the last evening, and later send a short report on where the records and money went.</p></div>
+    </div>
+
+    <div class="vtrips" id="vtrips"></div>
+
+    <div class="data-note rv">
+      <div class="big">Where do the records go?</div>
+      <p>Bird and butterfly sightings are added to <b>eBird</b> and <b>iNaturalist</b>, free public databases that scientists around the world use. Wildlife camera photos and animal counts are shared with the local wildlife authorities and community groups. <b>We never publish where rare animals live</b>, so they stay safe from poachers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ALL TRIPS (filterable) -->
+<section id="all" class="pad alt torn to-dark">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">All trips</span>
+      <h2 class="section-title" style="margin-top:16px"><span class="script">Find your trip</span>Every tour, trek & special trip</h2>
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-f="all">All</button>
+        <button class="tab" data-f="tour">Tours</button>
+        <button class="tab" data-f="trek">Treks</button>
+        <button class="tab" data-f="season">Seasons & special</button>
+        <button class="tab" data-f="easy">Easy</button>
+        <button class="tab" data-f="moderate">Moderate</button>
+        <button class="tab" data-f="hard">Hard</button>
+      </div>
+    </div>
+    <div class="vtrips" id="allTrips" style="margin-top:34px"></div>
+  </div>
+</section>
+
+<!-- PLACES -->
+<section id="places" class="dest pad">
+  <div class="wrap">
+    <div class="rv" style="display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap">
+      <h2 class="section-title"><span class="script">Where we go</span>Gilgit-Baltistan, valley by valley</h2>
+      <p style="max-width:46ch;color:rgba(255,255,255,.8)">Three great mountain ranges meet here: the Karakoram, the Himalaya and the Hindu Kush. Every valley has its own language, food and story.</p>
+    </div>
+    <div class="dest-grid" id="destGrid"></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why" class="pad">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:44px">
+      <span class="eyebrow">Why choose us</span>
+      <h2 class="section-title" style="margin-top:16px">Local in every detail.</h2>
+    </div>
+    <div class="why">
+      <div class="why-photo rv"><img src="assets/img/trek-group.jpg" alt="Our trekking group on the Baltoro" loading="lazy"></div>
+      <div class="why-list" id="why1"></div>
+      <div class="why-list" id="why2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEASONS -->
+<section id="plan" class="pad alt">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">When to go</span>
+      <h2 class="section-title" style="margin-top:16px"><span class="script">Every season</span>has its own magic</h2>
+    </div>
+    <div class="seasons" id="seasons"></div>
+
+    <div class="info-grid" style="margin-top:90px">
+      <div class="rv">
+        <h2 class="section-title" style="font-size:2.2rem"><span class="script">Good to know</span>Before you travel</h2>
+        <div class="info-cards" id="infoCards"></div>
+      </div>
+      <div class="faq rv" id="faq">
+        <h2 class="section-title" style="font-size:2.2rem;margin-bottom:12px"><span class="script">Questions?</span>Simple answers</h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="pad">
+  <div class="wrap">
+    <div class="rv" style="text-align:center">
+      <h2 class="section-title"><span class="script">From our trips</span>Real photos, real places</h2>
+      <p class="lead" style="margin:14px auto 0">No stock photos. Every picture below was taken on our own treks.</p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ENQUIRE -->
+<section id="contact">
+  <div class="wrap">
+    <div class="enquire rv">
+      <div class="img"><img src="assets/img/tent-view-k2.jpg" alt="K2 seen from a tent at base camp" loading="lazy"></div>
+      <form id="enqForm" novalidate>
+        <h2><span class="script">Let's plan</span>your trip together</h2>
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Which trip?<select name="trip" id="tripSelect"><option value="">Not sure yet, help me choose</option></select></label>
+        <label>When?<input name="month" type="month"></label>
+        <label>Travellers<input name="people" type="number" min="1" value="2"></label>
+        <label>WhatsApp (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+        <label class="full">Anything else?<textarea name="msg" placeholder="Tell us what you'd love to see, your fitness, any special needs…"></textarea></label>
+        <div class="full"><button class="btn btn-lime" type="submit">Send enquiry <span class="arr">→</span></button></div>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:34px"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 28l8.5-12 5 7 4-5.5L33 28z" fill="#d6e86a"/></svg><div>Silk Peaks<small>Gilgit-Baltistan</small></div></a>
+        <p style="font-size:.9rem;max-width:34ch">A locally owned tour operator in Hunza. We run tours, treks and nature volunteer trips across Gilgit-Baltistan.</p>
+        <p style="margin-top:16px;font-size:.9rem">💬 +92 300 000 0000<br>✉️ hello@silkpeaks.example</p>
+      </div>
+      <div><h5>Trips</h5><ul><li><a href="#tours">Signature tours</a></li><li><a href="#treks">Treks & expeditions</a></li><li><a href="#volunteer">Nature volunteer trips</a></li><li><a href="#all">All trips</a></li></ul></div>
+      <div><h5>Places</h5><ul><li><a href="#places">Hunza</a></li><li><a href="#places">Skardu & Shigar</a></li><li><a href="#places">Fairy Meadows</a></li><li><a href="#places">K2 & Baltoro</a></li></ul></div>
+      <div><h5>Help</h5><ul><li><a href="#plan">When to go</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact us</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Silk Peaks. Prices shown are indicative per person.</span><span>Made in the Karakoram 🏔</span></div>
+  </div>
+</footer>
+
+<!-- trip modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
