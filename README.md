@@ -1,4 +1,4 @@
-# Gilgit-Baltistan Tours — website
+# Whitehorn Tours — website
 
 Static website for a tour operator in Gilgit-Baltistan, Pakistan: tours, treks and Hunza nature volunteer trips.
 

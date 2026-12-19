@@ -1,4 +1,4 @@
-/* Silk Peaks — renders content from data.js and wires up interactions */
+/* Whitehorn Tours — renders content from data.js and wires up interactions */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];

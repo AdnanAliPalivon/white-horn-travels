@@ -5,7 +5,7 @@
    in USD per person.
    ============================================================ */
 window.SITE = {
-  contactEmail: 'hello@silkpeaks.example',
+  contactEmail: 'hello@whitehorntours.example',
 
   defaults: {
     incl: ['Private car or 4x4 jeep with an experienced mountain driver', 'English-speaking local guide', 'Hotels or guesthouses, twin share', 'Entry tickets for forts and parks on the route', 'Airport pickup and drop-off in Gilgit or Skardu'],
