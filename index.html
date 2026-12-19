@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%235c7a3e'/%3E%3Cpath d='M6 29l9-13 5 7 4-5 10 11z' fill='%23d6e86a'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -144,6 +144,7 @@
     </div>
 
     <h3 class="rv" style="font-size:1.1rem;margin-bottom:18px">How it works</h3>
+    <p class="swipe-hint">Swipe to see more</p>
     <div class="steps">
       <div class="step rv"><div class="n">01</div><h4>Pick a trip</h4><p>Choose the animal, bird or place you care about, and dates that suit you.</p></div>
       <div class="step rv"><div class="n">02</div><h4>Book your place</h4><p>A small deposit holds your spot. We send a kit list and some easy reading before you come.</p></div>
@@ -151,6 +152,7 @@
       <div class="step rv"><div class="n">04</div><h4>See what you found</h4><p>We share the results on the last evening, and later send a short report on where the records and money went.</p></div>
     </div>
 
+    <p class="swipe-hint">Swipe to see more</p>
     <div class="vtrips" id="vtrips"></div>
 
     <div class="data-note rv">
@@ -176,6 +178,7 @@
         <button class="tab" data-f="hard">Hard</button>
       </div>
     </div>
+    <p class="swipe-hint">Swipe to see more</p>
     <div class="vtrips" id="allTrips" style="margin-top:34px"></div>
   </div>
 </section>
@@ -187,6 +190,7 @@
       <h2 class="section-title"><span class="script">Where we go</span>Gilgit-Baltistan, valley by valley</h2>
       <p style="max-width:46ch;color:rgba(255,255,255,.8)">Three great mountain ranges meet here: the Karakoram, the Himalaya and the Hindu Kush. Every valley has its own language, food and story.</p>
     </div>
+    <p class="swipe-hint">Swipe to see more</p>
     <div class="dest-grid" id="destGrid"></div>
   </div>
 </section>
@@ -213,6 +217,7 @@
       <span class="eyebrow">When to go</span>
       <h2 class="section-title" style="margin-top:16px"><span class="script">Every season</span>has its own magic</h2>
     </div>
+    <p class="swipe-hint">Swipe to see more</p>
     <div class="seasons" id="seasons"></div>
 
     <div class="info-grid" style="margin-top:90px">
@@ -282,7 +287,9 @@
   <div class="modal-box" id="modalBox"></div>
 </div>
 
-<script src="js/data.js"></script>
-<script src="js/main.js"></script>
+<a href="#contact" class="m-cta" id="mCta"><span>Ready for the mountains?</span><span class="btn btn-lime">Plan my trip</span></a>
+
+<script src="js/data.js?v=6"></script>
+<script src="js/main.js?v=6"></script>
 </body>
 </html>

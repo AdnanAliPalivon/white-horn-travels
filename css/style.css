@@ -357,3 +357,94 @@ footer .logo{color:#fff;margin-bottom:16px}
   .tcard{flex-basis:78%}
   .vtrips{grid-template-columns:1fr}
 }
+
+/* ============================================================
+   MOBILE OPTIMISATION
+   Long grids become swipeable rows, bigger tap targets,
+   bottom-sheet trip details, sticky "Plan my trip" button.
+   ============================================================ */
+.m-cta{display:none}
+.swipe-hint{display:none}
+@media (max-width:860px){
+  .rail-btn{display:none}
+  .pad{padding:64px 0}
+  .banner{min-height:540px}
+  .story-media{min-height:380px}
+  .stat{padding:12px 16px;border-radius:16px}
+  .stat strong{font-size:1.8rem}
+  .stat span{font-size:.72rem}
+  .stat.s2{top:4%}
+  .story-media .ph1{width:78%;height:66%}
+  .story-media .ph2{width:52%;height:46%}
+  /* trip details as a bottom sheet */
+  .modal{padding:0;align-items:end}
+  .modal.open{display:flex}
+  .modal-box{max-height:92vh;border-radius:24px 24px 0 0;animation:sheet .35s cubic-bezier(.2,.8,.2,1)}
+  .modal-hero{height:220px}
+  .modal-hero h3{font-size:1.55rem}
+  .modal-hero .t{left:20px;right:20px;bottom:18px}
+  .modal-body{padding:22px 20px 110px}
+  .modal-close{top:12px;right:12px}
+  /* stop iOS zooming into form fields */
+  .enquire input,.enquire select,.enquire textarea{font-size:16px}
+  .enquire h2{font-size:1.8rem}
+  /* sticky call to action */
+  .m-cta{display:flex;position:fixed;z-index:60;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 8px 20px;border-radius:99px;background:var(--forest);color:#fff;box-shadow:0 14px 34px -10px rgba(0,0,0,.5);font-weight:600;font-size:.92rem;transform:translateY(140%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .m-cta.show{transform:none}
+  .m-cta .btn{padding:10px 18px;font-size:.85rem}
+  .modal.open~.m-cta{display:none}
+}
+@keyframes sheet{from{transform:translateY(100%)}}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 40px)}
+  .info-grid>*,.story>*,.vol-head>*,.why>*,.prog-row>*,.enquire>*,.enquire form>*{min-width:0}
+  .enquire input,.enquire select,.enquire textarea{width:100%}
+  .story-media{min-height:360px}
+  .story-media .ph1{width:100%;height:240px}
+  .story-media .ph2{display:none}
+  .stat.s1{right:0;bottom:0;top:auto}
+  .stat.s2{left:0;bottom:0;top:auto;width:calc(50% - 7px)}
+  .stat.s1{width:calc(50% - 7px)}
+  .section-title{font-size:clamp(1.8rem,8vw,2.3rem)}
+  .lead{font-size:1rem}
+  .hero h1{font-size:2.55rem}
+  .hero-grid{padding:140px 0 64px}
+  .hero-word{top:150px;font-size:5.5rem}
+  .prog-row{padding:40px 0}
+  .prog-intro h3 .script{font-size:1.8rem}
+  .story-text{font-size:1.3rem}
+  /* swipeable rows instead of tall stacks */
+  .vtrips,.dest-grid,.seasons,.steps,.info-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:6px 20px 18px;scrollbar-width:none;grid-template-columns:none}
+  .vtrips::-webkit-scrollbar,.dest-grid::-webkit-scrollbar,.seasons::-webkit-scrollbar,.steps::-webkit-scrollbar,.info-cards::-webkit-scrollbar{display:none}
+  .vtrips>*,.dest-grid>*,.seasons>*,.steps>*,.info-cards>*{flex:0 0 84%;scroll-snap-align:center}
+  .steps>*,.seasons>*,.info-cards>*{flex-basis:72%}
+  .steps{margin-bottom:40px}
+  .dcard{height:300px}
+  .dcard.tall,.dcard.wide{grid-row:auto;grid-column:auto}
+  .vcard .top{height:190px}
+  .vcard .content{padding:34px 20px 20px}
+  .swipe-hint{display:flex;align-items:center;gap:8px;font-size:.75rem;font-weight:600;color:var(--mute);margin:10px 0 0}
+  .dest .swipe-hint{color:rgba(255,255,255,.65)}
+  .swipe-hint::after{content:"→";animation:nudge 1.4s ease-in-out infinite}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:0 20px 4px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto}
+  .data-note{padding:24px 22px;margin-top:28px}
+  .data-note .big{font-size:1.9rem}
+  .why{gap:14px}
+  .why-photo{min-height:0;height:260px}
+  .info-grid{gap:50px}
+  .faq summary{font-size:.97rem;padding:4px 0}
+  .gallery{columns:2;column-gap:10px}
+  .gallery figure{margin-bottom:10px;border-radius:14px}
+  .gallery figure:nth-child(n+9){display:none}
+  .gallery figcaption{font-size:.65rem;left:8px;bottom:8px}
+  footer{padding:60px 0 110px;margin-top:70px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .foot-grid>div:first-child{grid-column:1/-1}
+  footer ul{gap:0}
+  footer ul a{display:block;padding:8px 0}
+  .foot-bottom{flex-direction:column}
+  .kv b{font-size:.88rem}
+}
+@keyframes nudge{50%{transform:translateX(5px)}}

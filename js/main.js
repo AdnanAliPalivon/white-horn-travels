@@ -124,9 +124,14 @@
 
   /* ---------- nav ---------- */
   const nav = $('#nav');
-  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 40);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const mb = $('#menuBtn'), links = $('#navLinks');
+  const mCta = $('#mCta'), contact = $('#contact');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', scrollY > 40);
+    const c = contact.getBoundingClientRect();
+    mCta.classList.toggle('show', scrollY > innerHeight * .8 && !(c.top < innerHeight && c.bottom > 0) && !links.classList.contains('open'));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
   mb.onclick = () => { const o = links.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.textContent = o ? '×' : '☰'; };
   links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); mb.textContent = '☰'; mb.setAttribute('aria-expanded', false); } });
 
