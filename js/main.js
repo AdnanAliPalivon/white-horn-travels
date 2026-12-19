@@ -61,81 +61,122 @@
   const heroV = $('.hero-bg');
   if (heroPick && heroV) { heroV.innerHTML = `<source src="${heroPick.file}" type="video/mp4">`; if (heroPick.poster) heroV.poster = heroPick.poster; heroV.load(); }
 
-  /* ---------- package cards ---------- */
+  /* ---------- data helpers ---------- */
   const ALL = [...D.packages, ...(D.extras || []), ...(D.volunteer || [])];
   const byId = id => ALL.find(t => t.id === id);
-  const tcard = t => `
-    <button class="tcard" data-id="${t.id}" aria-label="${t.name}, ${t.days} days, from ${money(t.price)}">
-      ${slidesHTML(t.media, 4)}
-      <div class="tags"><span class="chip">${t.days} days</span><span class="chip dark">${diffLabel[t.diff] || ''}</span></div>
-      <div class="body"><h4>${t.name}</h4><div class="more">${t.short}</div><div class="row"><span>${t.when}</span><b>from ${money(t.price)}</b></div></div>
-    </button>`;
-  $$('.pk-rail').forEach(el => {
-    const cat = el.dataset.cat;
-    el.innerHTML = (cat === 'extra' ? D.extras : D.packages.filter(t => t.cat === cat)).map(tcard).join('');
-    ['prev', 'next'].forEach(dir => {
-      const b = document.createElement('button');
-      b.className = `rail-btn ${dir}`; b.setAttribute('aria-label', dir === 'prev' ? 'Scroll left' : 'Scroll right'); b.textContent = dir === 'prev' ? '‹' : '›';
-      b.onclick = () => el.scrollBy({ left: (dir === 'prev' ? -1 : 1) * el.clientWidth * .8, behavior: 'smooth' });
-      el.parentElement.appendChild(b);
-    });
-  });
-  const lcard = t => `
-    <article class="vcard rv">
-      <div class="top">${slidesHTML(t.media, 4)}<span class="icon" aria-hidden="true">${t.icon || '🏔'}</span></div>
-      <div class="content">
-        <h4>${t.name}</h4><div class="sub">${t.where || (t.places || []).join(' · ')}</div><p>${t.short}</p>
-        <div class="facts"><span>🗓 ${t.days} days</span><span>☀️ ${t.when}</span><span>🥾 ${diffLabel[t.diff] || ''}</span>${t.group ? `<span>👥 Up to ${t.group}</span>` : ''}</div>
-        <div class="foot"><div class="price">from ${money(t.price)} <small>/ person</small></div>
-          <button class="btn btn-dark" data-id="${t.id}" style="padding-left:16px;font-size:.82rem">Details <span class="arr" style="width:32px;height:32px">→</span></button></div>
+  const esc = s => String(s).replace(/"/g, '&quot;');
+  const vtag = v => v ? `<video class="tile-video" data-video="${v}" muted loop playsinline preload="none" aria-hidden="true"></video>` : '';
+  const pill = id => { const t = byId(id); return t ? `<button class="pk-pill" data-id="${t.id}">${t.name} · ${t.days}d <b>from ${money(t.price)}</b></button>` : ''; };
+
+  /* ---------- cards ---------- */
+  // a bookable package: whole card opens details; "Enquire" jumps to the form with the trip chosen
+  const jcard = t => `
+    <article class="jc" data-id="${t.id}" tabindex="0" aria-label="${esc(t.name)}, ${t.days} days, from ${money(t.price)}">
+      <div class="jc-media">${slidesHTML(t.media, 4)}<div class="tags"><span class="chip">${t.days} days</span>${t.diff ? `<span class="chip dark">${diffLabel[t.diff]}</span>` : ''}</div>${t.vol ? '<span class="chip vol">Volunteer</span>' : ''}</div>
+      <div class="jc-body">
+        <h4>${t.name}</h4><p>${t.short}</p>
+        <div class="jc-when">☀️ ${t.when}</div>
+        <div class="jc-foot"><div class="price"><small>from</small>${money(t.price)}</div>
+          <div class="jc-btns"><span class="lnk">Details</span><a href="#contact" class="btn-mini" data-enquire="${esc(t.name)}">Enquire</a></div></div>
       </div>
     </article>`;
-  $('#wildTrips').innerHTML = D.packages.filter(t => t.cat === 'wildlife').map(lcard).join('');
-  $('#vtrips').innerHTML = (D.volunteer || []).map(lcard).join('');
-  const pill = id => { const t = byId(id); return t ? `<button class="pk-pill" data-id="${t.id}">${t.name} · ${t.days}d <b>from ${money(t.price)}</b></button>` : ''; };
-  $$('.pk-mini').forEach(el => el.innerHTML = D.packages.filter(t => t.cat === el.dataset.cat).map(t =>
-    `<button class="pk-row" data-id="${t.id}"><span><b>${t.name}</b><small>${t.days} days · ${t.when} · ${diffLabel[t.diff] || ''}</small></span><span class="p">from ${money(t.price)}</span></button>`).join(''));
+  // an information card (culture, place, season): opens a short info sheet
+  const icard = (kind, i, title, sub, media, video, extra = '') => `
+    <article class="jc jc-info" data-info="${kind}:${i}" tabindex="0" aria-label="${esc(title)}">
+      <div class="jc-media">${slidesHTML(media, 4)}${vtag(video)}</div>
+      <div class="jc-body"><span class="kind">${{ culture: 'Culture', place: 'Place we visit', season: 'Season', custom: 'Your own project' }[kind]}</span><h4>${title}</h4><p>${sub}</p>${extra}
+        <div class="jc-foot"><span class="lnk">Read more</span><a href="#contact" class="btn-mini" data-enquire="${esc(kind === 'custom' ? 'Research / documentary project' : title)}">Ask us</a></div></div>
+    </article>`;
 
-  const vtag = v => v ? `<video class="tile-video" data-video="${v}" muted loop playsinline preload="none" aria-hidden="true"></video>` : '';
-  /* ---------- experiences / destinations / culture / seasons ---------- */
-  $('#expGrid').innerHTML = D.experiences.map(e => `
-    <a class="exp rv" href="${e.href}">${slidesHTML(e.media, 5)}<span class="go" aria-hidden="true">↗</span>
-      <div class="t"><small>${e.letter}</small><h3>${e.title}</h3><p>${e.text}</p></div></a>`).join('');
-  $('#destGrid').innerHTML = D.destinations.map(p => `
-    <div class="dcard rv ${p.size || ''}">${slidesHTML(p.media, 4)}${vtag(p.video)}<div class="t"><b>${p.name}</b><span>${p.line}</span></div></div>`).join('');
-  $('#cultureList').innerHTML = D.culture.map((c, i) => `
-    <article class="cblock rv" id="${c.id}">
-      <div class="cmedia">${slidesHTML(c.media, 6)}${vtag(c.video)}</div>
-      <div class="cbody">
-        <div class="num">0${i + 1}</div><h3>${c.title}</h3><div class="sub">${c.sub}</div><p>${c.text}</p>
-        <div class="places-chips">${c.places.map(p => `<span>📍 ${p}</span>`).join('')}</div>
-        ${c.exp ? `<ul class="ticks">${c.exp.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
-        ${c.special ? `<p class="special">${c.special}</p>` : ''}
-        <div class="pk-inline">${(c.pk || []).map(pill).join('')}</div>
-      </div>
-    </article>`).join('');
-  $('#seasonGrid').innerHTML = D.seasons.map(s => `
-    <article class="scard rv">${slidesHTML(s.media, 4)}<div class="t"><small>${s.months}</small><h3>${s.icon} ${s.name}</h3><p>${s.text}</p>${(s.pk || []).map(pill).join('')}</div></article>`).join('');
+  const tabItems = key => {
+    const P = c => D.packages.filter(t => t.cat === c);
+    switch (key) {
+      case 'sightseeing': return P('sightseeing').map(jcard).join('') + D.destinations.map((d, i) => icard('place', i, d.name, d.line, d.media, d.video)).join('');
+      case 'culture': return D.culture.map((c, i) => icard('culture', i, c.title.replace(/ — .*/, ''), c.sub, c.media, c.video)).join('') + P('culture').map(jcard).join('');
+      case 'yak': return P('yak').map(jcard).join('') + ['wakhi-culture-upper-hunza', 'wildlife-shimshal-pamir', 'shimshal-pass-trek'].map(byId).filter(Boolean).map(jcard).join('');
+      case 'research': return (D.volunteer || []).map(jcard).join('') + icard('custom', 0, 'Research & documentary support', 'Glaciers, pastoral life, biodiversity or a film: tell us your project and we arrange access, guides and logistics.', ['shimshal-pass', 'baltoro-concordia', 'upper-hunza-wakhi']);
+      case 'seasons': return D.seasons.map((s, i) => icard('season', i, `${s.icon} ${s.name.replace(/ — .*/, '')}`, s.months, s.media)).join('') + P('seasonal').map(jcard).join('');
+      case 'extra': return (D.extras || []).map(jcard).join('');
+      default: return P(key).map(jcard).join('');
+    }
+  };
+  const minPrice = key => {
+    const pool = { sightseeing: ['sightseeing'], seasons: ['seasonal'] }[key] || [key];
+    const list = key === 'extra' ? D.extras : key === 'research' ? D.volunteer : D.packages.filter(t => pool.includes(t.cat));
+    const ps = (list || []).map(t => t.price).filter(Boolean); return ps.length ? Math.min(...ps) : 0;
+  };
 
-  /* ---------- why / info / faq / gallery / form select ---------- */
-  const why = D.why.map((w, i) => `<div class="why-item c${(i % 6) + 1} rv"><span class="ic">${w.icon}</span><div><h4>${w.t}</h4><p>${w.d}</p></div></div>`);
-  const half = Math.ceil(why.length / 2);
-  $('#why1').innerHTML = why.slice(0, half).join(''); $('#why2').innerHTML = why.slice(half).join('');
-  $('#infoCards').innerHTML = D.info.map(s => `<div class="info-card"><h4>${s.icon} ${s.t}</h4><p>${s.d}</p></div>`).join('');
-  $('#faq').insertAdjacentHTML('beforeend', D.faq.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${f.q}</summary><p>${f.a}</p></details>`).join(''));
-  $('#gallery').innerHTML = D.gallery.map(g => `<figure class="rv"><img src="assets/img/${g.img}.jpg" alt="${g.cap}" loading="lazy"><figcaption>${g.cap}</figcaption></figure>`).join('');
-  const groups = [['Trekking', 'trek'], ['Sightseeing', 'sightseeing'], ['Culture & heritage', 'culture'], ['Climbing', 'climb'], ['Yak safari', 'yak'], ['Wildlife photography', 'wildlife'], ['Seasonal', 'seasonal']];
-  $('#tripSelect').insertAdjacentHTML('beforeend', groups.map(([l, c]) => `<optgroup label="${l}">${D.packages.filter(t => t.cat === c).map(t => `<option>${t.name}</option>`).join('')}</optgroup>`).join('')
-    + `<optgroup label="More journeys">${(D.extras || []).map(t => `<option>${t.name}</option>`).join('')}</optgroup><optgroup label="Nature volunteer trips">${(D.volunteer || []).map(t => `<option>${t.name}</option>`).join('')}</optgroup><option>Research / documentary project</option>`);
-
-  initSlides();
-  $$('video[data-video]').forEach(v => {
+  /* ---------- hero finder + explorer tabs ---------- */
+  const TABS = D.tabs, tabsEl = $('#jxTabs'), panel = $('#jxPanel');
+  $('#finder').innerHTML = TABS.filter(t => t.key !== 'seasons').map(t => `<a href="#j-${t.key}" class="fnd"><span class="ic">${t.icon}</span><b>${t.label}</b><small>${minPrice(t.key) ? 'from ' + money(minPrice(t.key)) : ''}</small></a>`).join('');
+  tabsEl.innerHTML = TABS.map((t, i) => `<button role="tab" id="tab-${t.key}" data-tab="${t.key}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}"><span>${t.icon}</span>${t.label}</button>`).join('');
+  const releaseShows = root => $$('.slides', root).forEach(el => { const s = shows.get(el); if (s) { clearInterval(s.t); shows.delete(el); sio.unobserve(el); } });
+  const wireVideos = root => $$('video[data-video]', root).forEach(v => {
     if (v.classList.contains('tile-video') && matchMedia('(max-width:560px)').matches) return;
     const pick = findVideo(v.dataset.video); if (!pick) return;
     v.dataset.chosen = pick.file; if (pick.poster) v.poster = pick.poster;
     v.addEventListener('playing', () => v.classList.add('playing'));
     vio.observe(v);
   });
+  let current = '';
+  const showTab = (key, focus) => {
+    const t = TABS.find(x => x.key === key) || TABS[0]; if (t.key === current) return; current = t.key;
+    $$('button', tabsEl).forEach(b => { const on = b.dataset.tab === t.key; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on) { tabsEl.scrollTo({ left: b.offsetLeft - (tabsEl.clientWidth - b.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); focus && b.focus({ preventScroll: true }); } });
+    panel.setAttribute('aria-labelledby', 'tab-' + t.key);
+    releaseShows(panel); $$('video', panel).forEach(v => vio.unobserve(v));
+    panel.innerHTML = `
+      <div class="jx-body">
+        <aside class="jx-aside">
+          ${slidesHTML(t.media, 4)}
+          <div class="jx-text">
+            <span class="jx-letter">${t.letter}</span><h3>${t.title}</h3><p>${t.text}</p>
+            ${t.ticks ? `<ul class="ticks">${t.ticks.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
+            ${t.chips ? `<div class="jx-chips">${t.chips.map(x => `<span>${x}</span>`).join('')}</div>` : ''}
+            ${t.note ? `<p class="jx-note">${t.note}</p>` : ''}
+            <div class="jx-cta"><a href="#contact" class="btn btn-lime" data-enquire-cat="${esc(t.label)}">Get a free quote <span class="arr">→</span></a><a class="btn-round" href="https://wa.me/${D.whatsapp}?text=${encodeURIComponent('Hello White Horn Travels, I am interested in: ' + t.label)}" target="_blank" rel="noopener" aria-label="Ask on WhatsApp">💬</a></div>
+          </div>
+        </aside>
+        <div class="rail-wrap"><div class="rail jx-rail">${tabItems(t.key)}</div>
+          <button class="rail-btn prev" aria-label="Scroll left">‹</button><button class="rail-btn next" aria-label="Scroll right">›</button></div>
+      </div>`;
+    const rail = $('.jx-rail', panel);
+    $$('.rail-btn', panel).forEach(b => b.onclick = () => rail.scrollBy({ left: (b.classList.contains('prev') ? -1 : 1) * rail.clientWidth * .8, behavior: 'smooth' }));
+    const upd = () => { $('.prev', panel).disabled = rail.scrollLeft < 8; $('.next', panel).disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8; };
+    rail.addEventListener('scroll', upd, { passive: true }); requestAnimationFrame(upd);
+    initSlides(panel); wireVideos(panel);
+    if (!reduce) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
+  };
+  tabsEl.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); });
+  tabsEl.addEventListener('keydown', e => {
+    const i = TABS.findIndex(t => t.key === current), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+    e.preventDefault(); showTab(TABS[(i + d + TABS.length) % TABS.length].key, true);
+  });
+  // any link to #j-<tab> (hero finder, nav, footer) opens that tab
+  const toJourneys = (smooth = !reduce) => scrollTo({ top: $('#journeys').getBoundingClientRect().top + scrollY - (innerWidth > 860 ? 70 : 10), behavior: smooth ? 'smooth' : 'auto' });
+  const goTab = key => { showTab(key); toJourneys(); };
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#j-"]'); if (a) { e.preventDefault(); goTab(a.getAttribute('href').slice(3)); history.replaceState(null, '', a.getAttribute('href')); } });
+  showTab(location.hash.startsWith('#j-') ? location.hash.slice(3) : 'trek');
+  if (location.hash.startsWith('#j-')) setTimeout(() => toJourneys(false), 50);
+
+  /* ---------- about: own photos, segmented text, why ---------- */
+  $('#ownSlides').dataset.list = D.gallery.map(g => `assets/img/${g.img}.jpg`).join('|');
+  $('#why7').innerHTML = D.why.map(w => `<div class="w7"><span>${w.icon}</span><div><b>${w.t}</b><small>${w.d}</small></div></div>`).join('');
+  $$('.seg').forEach(seg => seg.addEventListener('click', e => {
+    const b = e.target.closest('[data-seg]'); if (!b) return;
+    const box = seg.nextElementSibling;
+    $$('button', seg).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
+    $$('.seg-pane', box).forEach(p => p.classList.toggle('on', p.dataset.pane === b.dataset.seg));
+  }));
+
+  /* ---------- FAQ / info / form select ---------- */
+  $('#infoCards').innerHTML = D.info.map(s => `<div class="info-row"><span>${s.icon}</span><div><b>${s.t}</b><p>${s.d}</p></div></div>`).join('');
+  $('#faq').innerHTML = D.faq.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${f.q}</summary><p>${f.a}</p></details>`).join('');
+  const groups = [['Trekking', 'trek'], ['Sightseeing', 'sightseeing'], ['Culture & heritage', 'culture'], ['Climbing', 'climb'], ['Yak safari', 'yak'], ['Wildlife photography', 'wildlife'], ['Seasonal', 'seasonal']];
+  $('#tripSelect').insertAdjacentHTML('beforeend', groups.map(([l, c]) => `<optgroup label="${l}">${D.packages.filter(t => t.cat === c).map(t => `<option>${t.name}</option>`).join('')}</optgroup>`).join('')
+    + `<optgroup label="More journeys">${(D.extras || []).map(t => `<option>${t.name}</option>`).join('')}</optgroup><optgroup label="Nature volunteer trips">${(D.volunteer || []).map(t => `<option>${t.name}</option>`).join('')}</optgroup><option>Research / documentary project</option><option>A custom trip</option>`);
+
+  initSlides();
+  wireVideos(document);
 
   /* ---------- modal ---------- */
   const modal = $('#modal'), box = $('#modalBox');
@@ -170,15 +211,37 @@
         </div>
         <p class="note">Prices are a guide and change with group size, season and hotel choice. Write to us for an exact quote.</p>
       </div>`;
-    initSlides(box);
-    modal.classList.add('open'); document.body.style.overflow = 'hidden';
-    $('.modal-close', box).focus();
+    show();
+  };
+  const show = () => { initSlides(box); wireVideos(box); modal.classList.add('open'); document.body.style.overflow = 'hidden'; $('.modal-close', box).focus(); };
+  // short info sheet for a culture, a place, a season or a custom project, always ending in a way to book
+  const openInfo = ref => {
+    const [kind, i] = ref.split(':'), x = { culture: D.culture, place: D.destinations, season: D.seasons }[kind]?.[+i];
+    lastFocus = document.activeElement;
+    const title = kind === 'custom' ? 'Research & documentary support' : x.title || x.name;
+    const pk = kind === 'custom' ? [] : x.pk || (kind === 'place' ? D.packages.filter(t => (t.places || []).join(' ').toLowerCase().includes(x.name.split(' ')[0].toLowerCase())).map(t => t.id) : []);
+    box.innerHTML = `
+      <div class="modal-hero">${slidesHTML(kind === 'custom' ? ['shimshal-pass', 'baltoro-concordia', 'upper-hunza-wakhi'] : x.media, 6)}
+        <div class="t"><span class="chip">${{ culture: 'Culture & heritage', place: 'Place we visit', season: x?.months, custom: 'Research & exploration' }[kind]}</span><h3 id="mTitle" style="margin-top:10px">${title}</h3></div></div>
+      <button class="modal-close" aria-label="Close">×</button>
+      <div class="modal-body">
+        ${kind === 'custom' ? `<p class="lead">We support researchers, students, photographers, documentary filmmakers and explorers. Our local knowledge and connections open the way to remote communities and landscapes. Specialist support and permits depend on each project.</p>
+          <div class="jx-chips light">${D.tabs.find(t => t.key === 'research').chips.map(c => `<span>${c}</span>`).join('')}<span>🧭 Remote exploration</span></div>`
+        : `<p class="lead" style="margin-bottom:18px">${x.text || x.line}</p>
+          ${x.sub ? `<p class="muted" style="margin-bottom:18px">${x.sub}</p>` : ''}
+          ${x.places ? `<div class="places-chips">${x.places.map(p => `<span>📍 ${p}</span>`).join('')}</div>` : ''}
+          ${x.exp ? `<h4>What you'll experience</h4><ul class="ticks two" style="margin-bottom:20px">${x.exp.map(e => `<li>${e}</li>`).join('')}</ul>` : ''}
+          ${x.special ? `<p class="special">${x.special}</p>` : ''}`}
+        ${pk.length ? `<h4 style="margin-top:22px">Journeys that include this</h4><div class="pk-inline">${pk.map(pill).join('')}</div>` : ''}
+        <div class="m-actions"><a href="https://wa.me/${D.whatsapp}?text=${encodeURIComponent('Hello White Horn Travels, I am interested in: ' + title)}" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp</a><a href="#contact" class="btn btn-lime" data-enquire="${esc(kind === 'custom' ? 'Research / documentary project' : title)}">Ask us about this <span class="arr">→</span></a></div>
+      </div>`;
+    show();
   };
   const close = () => {
     if (!modal.classList.contains('open') || modal.classList.contains('closing')) return;
     const done = () => {
       modal.classList.remove('open', 'closing'); box.style.transform = ''; document.body.style.overflow = '';
-      $$('.slides', box).forEach(el => { const s = shows.get(el); if (s) { clearInterval(s.t); shows.delete(el); sio.unobserve(el); } });
+      releaseShows(box); $$('video', box).forEach(v => vio.unobserve(v));
       lastFocus && lastFocus.focus();
     };
     if (reduce) return done();
@@ -189,16 +252,29 @@
   box.addEventListener('pointermove', e => { if (dragY === null) return; dy = Math.max(0, e.clientY - dragY); box.style.transform = `translateY(${dy}px)`; });
   const endDrag = () => { if (dragY === null) return; dragY = null; box.classList.remove('dragging'); if (dy > 110) close(); else { box.style.transition = 'transform .35s cubic-bezier(.23,1,.32,1)'; box.style.transform = ''; setTimeout(() => box.style.transition = '', 360); } };
   box.addEventListener('pointerup', endDrag); box.addEventListener('pointercancel', endDrag);
+  // "Enquire": pick the trip in the form, glide to it and put the cursor in the first field
+  const form = $('#enqForm'), sel = $('#tripSelect');
+  const enquire = (trip, cat) => {
+    if (trip) { if (![...sel.options].some(o => o.value === trip)) sel.add(new Option(trip, trip)); sel.value = trip; }
+    else if (cat) { sel.value = ''; if (!form.msg.value) form.msg.value = `I'm interested in: ${cat}. `; }
+    $('#contact').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    form.classList.remove('flash'); void form.offsetWidth; form.classList.add('flash');
+    setTimeout(() => form.name.focus({ preventScroll: true }), reduce ? 0 : 600);
+  };
   document.addEventListener('click', e => {
+    const enq = e.target.closest('[data-enquire],[data-enquire-cat]');
+    if (enq) { e.preventDefault(); close(); enquire(enq.dataset.enquire, enq.dataset.enquireCat); return; }
+    if (e.target.closest('.modal-close') || e.target === modal) { close(); return; }
     const c = e.target.closest('[data-id]'); if (c) { e.preventDefault(); open(c.dataset.id); return; }
-    if (e.target.closest('.modal-close') || e.target === modal) close();
-    const enq = e.target.closest('[data-enquire]');
-    if (enq) { close(); $('#tripSelect').value = enq.dataset.enquire; }
+    const inf = e.target.closest('[data-info]'); if (inf) { e.preventDefault(); openInfo(inf.dataset.info); }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) close();
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.jc')) { e.preventDefault(); e.target.dataset.id ? open(e.target.dataset.id) : openInfo(e.target.dataset.info); }
+  });
 
   /* ---------- nav + sticky CTA + reveal safety net ---------- */
-  const nav = $('#nav'), mb = $('#menuBtn'), links = $('#navLinks'), mCta = $('#mCta'), contact = $('#contact');
+  const nav = $('#nav'), mb = $('#menuBtn'), links = $('#navLinks'), mCta = $('#mCta'), contact = $('#contact'), fab = $('#waFab');
   let lastY = scrollY;
   const onScroll = () => {
     const y = scrollY;
@@ -206,7 +282,8 @@
     if (!links.classList.contains('open')) nav.classList.toggle('away', y > 500 && y > lastY + 4 ? true : y < lastY - 4 ? false : nav.classList.contains('away'));
     lastY = y;
     const c = contact.getBoundingClientRect();
-    mCta.classList.toggle('show', y > innerHeight * .8 && !(c.top < innerHeight && c.bottom > 0) && !links.classList.contains('open'));
+    const want = y > innerHeight * .6 && !(c.top < innerHeight * .7 && c.bottom > 0) && !links.classList.contains('open');
+    mCta.classList.toggle('show', want); fab.classList.toggle('show', want);
     if (!onScroll.t) onScroll.t = setTimeout(() => { onScroll.t = 0; $$('.rv:not(.in)').forEach(e => { if (e.getBoundingClientRect().top < innerHeight - 40) e.classList.add('in'); }); }, 250);
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -238,13 +315,6 @@
   }), { threshold: .12, rootMargin: '0px 0px -40px' });
   $$('.rv').forEach(e => io.observe(e));
 
-  /* ---------- static images fade in ---------- */
-  $$('.story-media img, .why-photo img, .gallery img').forEach(img => {
-    img.classList.add('fade'); const on = () => img.classList.add('ld');
-    img.complete && img.naturalWidth ? on() : img.addEventListener('load', on, { once: true });
-    img.addEventListener('error', on, { once: true });
-  });
-
   /* ---------- count-up numbers ---------- */
   const cio = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return; cio.unobserve(en.target);
@@ -253,7 +323,7 @@
     const tick = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4); el.textContent = pre + Math.round(end * e).toLocaleString('en-US') + suf; if (p < 1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
   }), { threshold: .6 });
-  $$('.hero-facts strong, .stat strong').forEach(c => cio.observe(c));
+  $$('.hero-facts strong, .ab-stats strong').forEach(c => cio.observe(c));
 
   /* ---------- FAQ ---------- */
   $$('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open && !reduce) { d.classList.remove('opening'); void d.offsetWidth; d.classList.add('opening'); } }));

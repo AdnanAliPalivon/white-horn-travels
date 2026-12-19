@@ -14,15 +14,35 @@ window.SITE = {
 
   packages: window.PACKAGES || [],
 
-  /* ---------------- EXPERIENCES A–G (overview tiles) ---------------- */
-  experiences: [
-    { letter: 'A · Trekking & Hiking', title: 'Explore the legendary mountains of Pakistan', text: 'K2 Base Camp, the Baltoro, Shimshal Pass, Rakaposhi and Nanga Parbat base camps.', href: '#trekking', media: ['k2-base-camp', 'baltoro-concordia', 'rakaposhi', 'nanga-parbat'] },
-    { letter: 'B · Sightseeing', title: 'The beauty of northern Pakistan', text: 'Hunza, Attabad Lake, Passu Cones, Skardu, Deosai and Fairy Meadows.', href: '#sightseeing', media: ['hunza-valley', 'attabad-lake', 'passu-cones', 'shangrila-lake'] },
-    { letter: 'C · Culture & Heritage', title: 'Gandhara, Wakhi & Kalash', text: 'Ancient stupas, living mountain cultures and old Lahore.', href: '#culture', media: ['taxila', 'kalash-valleys', 'upper-hunza-wakhi', 'lahore'] },
-    { letter: 'D · Mountain Climbing', title: 'Peaks of Shimshal Pamir', text: 'Minglik Sar and selected 5,000–6,000 m peaks.', href: '#climbing', media: ['minglik-sar-shimshal-peaks', 'shimshal-pass'] },
-    { letter: 'E · Yak Safari', title: 'Ride into the summer pastures', text: 'Shepherd camps and yak herds of the Shimshal Pamir.', href: '#yak', media: ['yaks', 'shimshal-valley'] },
-    { letter: 'F · Wildlife Photography', title: 'Discover the wild side', text: 'Ibex, blue sheep, brown bears, marmots and eagles.', href: '#wildlife', media: ['wildlife-ibex', 'wildlife-brown-bear', 'wildlife-marmot', 'wildlife-golden-eagle-birds'] },
-    { letter: 'G · Research & Exploration', title: 'Beyond tourism', text: 'Glaciers, pastoral life, biodiversity and documentary projects.', href: '#research', media: ['shimshal-pass', 'baltoro-concordia', 'upper-hunza-wakhi'] },
+  /* ---------------- JOURNEY EXPLORER: one tab per service (A–G + seasons + more) ---------------- */
+  tabs: [
+    { key: 'trek', icon: '🥾', label: 'Trekking', letter: 'A · Trekking & Hiking', title: 'Explore the legendary mountains of Pakistan', media: ['k2-base-camp', 'baltoro-concordia', 'rakaposhi'],
+      text: 'From easy valley walks to high-altitude routes in the Karakoram and Himalaya. Beginners and experienced trekkers welcome. We match the route to your fitness and plans.',
+      ticks: ['Experienced local trekking guides', 'Route planning & permits', 'Camping, meals & logistics', 'Safety & acclimatisation guidance'] },
+    { key: 'sightseeing', icon: '🏞', label: 'Sightseeing', letter: 'B · Sightseeing & Scenic Tours', title: 'Discover the beauty of northern Pakistan', media: ['hunza-valley', 'attabad-lake', 'passu-cones'],
+      text: 'Lakes, glaciers, forts and mountain villages, with comfortable travel, photography stops and real local experiences along the way.',
+      ticks: ['Private car or 4x4 with mountain driver', 'Hand-picked hotels & guesthouses', 'Photography stops', 'Flexible day plans'] },
+    { key: 'culture', icon: '🏛', label: 'Culture', letter: 'C · Cultural & Heritage Tours', title: 'Gandhara, Wakhi, Kalash & old Lahore', media: ['taxila', 'kalash-valleys', 'upper-hunza-wakhi'],
+      text: 'Ancient Buddhist sites, living mountain cultures and Mughal heritage. Open a culture card to read more.',
+      note: 'We believe the best way to understand a place is through its people. We travel respectfully and support local heritage.' },
+    { key: 'climb', icon: '🧗', label: 'Climbing', letter: 'D · Mountain Climbing', title: 'Climb the peaks of Shimshal Pamir', media: ['minglik-sar-shimshal-peaks', 'shimshal-pass'],
+      text: 'Minglik Sar and selected 5,000–6,000 m peaks, planned around route conditions, difficulty, permits and your experience.',
+      ticks: ['Local mountain guides', 'Climbing & route planning', 'Expedition logistics & camping', 'Permit guidance'] },
+    { key: 'yak', icon: '🐂', label: 'Yak Safari', letter: 'E · Yak Safari', title: 'Ride into the summer pastures of Shimshal', media: ['yaks', 'shimshal-valley'],
+      text: 'Travel by yak through high pastures, stay with shepherd families and see how Shimshal people, their yaks and the mountains live together.',
+      ticks: ['Traditional yak riding, where suitable', 'Shepherd settlements & hospitality', 'Shimshal Pamir landscapes', 'Learn about pastoral life'] },
+    { key: 'wildlife', icon: '🦅', label: 'Wildlife', letter: 'F · Wildlife & Nature Photography', title: 'Discover the wild side of the Karakoram', media: ['wildlife-ibex', 'wildlife-brown-bear', 'wildlife-marmot'],
+      text: 'For photographers, birdwatchers, nature lovers and filmmakers. Ibex, blue sheep, brown bears, marmots and eagles in their natural home.',
+      ticks: ['No chasing or feeding wildlife', 'A safe, respectful distance', 'Protected-area rules followed'],
+      note: 'Sightings cannot be guaranteed. They depend on season, weather and animal movements.' },
+    { key: 'research', icon: '🔭', label: 'Research & Volunteer', letter: 'G · Research & Exploration', title: 'Explore the mountains beyond tourism', media: ['shimshal-pass', 'upper-hunza-wakhi'],
+      text: 'Support for researchers, students and filmmakers, plus easy nature volunteer trips in Hunza. No experience needed: count wildlife, birds and butterflies with a local guide and a nature expert.',
+      chips: ['🧊 Glaciers', '🌾 Traditional knowledge', '🏘 Community life', '🦌 Biodiversity', '🐂 Pastoral systems', '🎥 Documentaries'],
+      note: 'Sightings go to eBird and iNaturalist, free public databases used by scientists. <b>We never publish where rare animals live.</b>' },
+    { key: 'seasons', icon: '🗓', label: 'By season', letter: 'Seasonal travel', title: 'Northern Pakistan through the seasons', media: ['hunza-blossom', 'hunza-autumn', 'hunza-winter'],
+      text: 'Blossom in spring, big treks in summer, golden autumn and quiet snowy winters. Every season has its own journey.' },
+    { key: 'extra', icon: '✨', label: 'More', letter: 'More journeys', title: 'Even more ways to travel with us', media: ['nagar-hopar', 'naltar'],
+      text: 'Rush Lake, Ghizer & Phander, food & culture, and relaxed trips for families and honeymooners.' },
   ],
 
   /* ---------------- SIGHTSEEING DESTINATIONS ---------------- */

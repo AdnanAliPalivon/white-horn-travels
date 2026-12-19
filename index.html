@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=23">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%232e4a36'/%3E%3Cpath d='M6 29l9-13 5 7 4-5 10 11z' fill='%23d6e86a'/%3E%3Cpath d='M15 16l2.4 3.4-1.7-.6-1.5 1.5z' fill='%23fff'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -33,11 +33,10 @@
       <div>White Horn Travels<small>Discover the Extraordinary</small></div>
     </a>
     <nav class="nav-links" id="navLinks">
-      <a href="#experiences">Experiences</a>
-      <a href="#trekking">Trekking</a>
-      <a href="#culture">Culture</a>
-      <a href="#shimshal">Shimshal Pamir</a>
-      <a href="#wildlife">Wildlife</a>
+      <a href="#j-trek">Trekking</a>
+      <a href="#j-culture">Culture</a>
+      <a href="#j-yak">Shimshal Pamir</a>
+      <a href="#j-wildlife">Wildlife</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -48,344 +47,125 @@
 
 <main id="top">
 
-<!-- 1. HERO -->
-<section class="hero torn">
+<!-- 1 · HERO + quick finder -->
+<section class="hero h3">
   <div class="hero-media" id="heroMedia" aria-hidden="true">
     <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
       <source src="assets/video/hunza-autumn.mp4" type="video/mp4">
     </video>
   </div>
   <div class="hero-word" aria-hidden="true">Karakoram</div>
-  <div class="wrap hero-grid">
-    <div class="rv">
-      <p class="hero-kicker">White Horn Travels</p>
-      <h1>Discover the
-        <span class="script">Extraordinary.</span></h1>
+  <div class="wrap h3-grid">
+    <div class="h3-copy">
+      <p class="hero-kicker">White Horn Travels · Northern Pakistan</p>
+      <h1>Discover the <span class="script">Extraordinary.</span></h1>
       <p class="hero-trio"><span>Explore the Karakoram.</span> <span>Experience the Culture.</span> <span>Discover the Wild.</span></p>
+      <p class="lead">Treks, climbs, yak safaris, culture and wildlife journeys, led by local guides from Shimshal and Hunza.</p>
       <div class="hero-cta">
-        <a href="#experiences" class="btn btn-lime">Explore experiences <span class="arr">↘</span></a>
+        <a href="#journeys" class="btn btn-lime">Find your journey <span class="arr">↘</span></a>
         <a href="https://wa.me/923195881466" target="_blank" rel="noopener" class="btn btn-ghost">💬 WhatsApp us</a>
       </div>
     </div>
-    <a href="#shimshal" class="hero-card rv" aria-label="Yak Safari in Shimshal Pamir">
-      <div class="vwrap"><div class="slides tall" data-sets="shimshal-valley,yaks,passu-cones,k2-base-camp" data-interval="3000"></div><span class="pin">📍 Shimshal Pamir</span></div>
-      <div class="meta"><div><b>Yak Safari — Shimshal Pamir</b><small>Summer pastures · Jun – Sep</small></div><span class="go">→</span></div>
-    </a>
-    <div class="glass hero-facts rv">
+    <div class="glass hero-facts">
       <div><strong>5</strong><span>of the world's 14 peaks over 8,000 m are in northern Pakistan</span></div>
-      <div><strong>8,611</strong><span>metres — K2, the second-highest mountain on Earth</span></div>
-      <div><strong>4,693</strong><span>metres — Khunjerab Pass on the Pakistan–China border</span></div>
+      <div><strong>8,611</strong><span>metres: K2, the second-highest mountain on Earth</span></div>
+      <div><strong>26</strong><span>ready-made journeys, or one planned just for you</span></div>
     </div>
   </div>
-  <div class="scroll-hint">Scroll</div>
-</section>
-
-<!-- WELCOME -->
-<section class="pad welcome">
-  <div class="wrap welcome-grid">
-    <div class="rv">
-      <span class="eyebrow">Welcome</span>
-      <p class="story-text" style="margin-top:20px">Welcome to White Horn Travels, your gateway to the extraordinary mountains, remote valleys, rich cultures and remarkable wildlife of northern Pakistan. <em>From the legendary Karakoram and the mighty Baltoro to the traditional villages and high pastures of Shimshal, we create meaningful journeys for adventurous travellers from around the world.</em></p>
-      <p class="lead">Whether you are looking for an unforgettable trek, a mountain climb, a cultural journey, a traditional yak safari or a wildlife photography adventure, we invite you to discover Pakistan beyond the ordinary.</p>
-    </div>
-    <div class="pillars rv">
-      <a href="#trekking" class="pillar"><div class="slides" data-sets="k2-base-camp,baltoro-concordia,rakaposhi" data-interval="3200"></div><span>Explore the<b>Karakoram</b></span></a>
-      <a href="#culture" class="pillar"><div class="slides" data-sets="upper-hunza-wakhi,kalash-valleys,taxila,hunza-valley" data-interval="3600"></div><span>Experience the<b>Culture</b></span></a>
-      <a href="#wildlife" class="pillar"><div class="slides" data-sets="wildlife-ibex,wildlife-brown-bear,wildlife-marmot,wildlife-snow-leopard" data-interval="3400"></div><span>Discover the<b>Wild</b></span></a>
-    </div>
+  <div class="wrap finder-wrap">
+    <p class="finder-lbl">What would you like to do?</p>
+    <div class="finder" id="finder"></div>
   </div>
 </section>
 
-<!-- 3. EXPERIENCES OVERVIEW -->
-<section id="experiences" class="pad alt">
+<!-- 2 · JOURNEY EXPLORER (all services & packages) -->
+<section id="journeys" class="jx">
   <div class="wrap">
-    <div class="rv sec-head">
-      <span class="eyebrow">Our travel experiences</span>
-      <h2 class="section-title" style="margin-top:16px"><span class="script">Seven ways</span>to discover northern Pakistan</h2>
+    <div class="jx-head">
+      <h2 class="section-title"><span class="script">Seven ways</span>to discover northern Pakistan</h2>
+      <p class="jx-sub">Pick an experience, open any trip for the day-by-day plan, and tap <b>Enquire</b>. We reply within a day.</p>
     </div>
-    <div class="exp-grid" id="expGrid"></div>
+    <div class="jx-tabs" role="tablist" id="jxTabs" aria-label="Types of journey"></div>
+    <div class="jx-panel" id="jxPanel" role="tabpanel"></div>
   </div>
 </section>
 
-<!-- A. TREKKING -->
-<section id="trekking" class="pad">
-  <div class="wrap">
-    <div class="split-head rv">
-      <div>
-        <span class="eyebrow">A · Trekking & Hiking</span>
-        <h2 class="section-title" style="margin-top:16px"><span class="script">Explore the legendary</span>mountains of Pakistan</h2>
+<!-- 3 · ABOUT + WHY -->
+<section id="about" class="ab">
+  <div class="wrap ab-grid">
+    <div class="ab-media rv">
+      <div class="slides fill" id="ownSlides" data-interval="3200"></div>
+      <div class="ab-stats"><div><strong>9</strong><span>kinds of journeys</span></div><div><strong>100%</strong><span>local guides & porters</span></div></div>
+      <p class="ab-quote">You do not simply visit the mountains, <span class="script">you experience their stories.</span></p>
+    </div>
+    <div class="ab-copy">
+      <span class="eyebrow">About White Horn Travels</span>
+      <h2 class="section-title">Local knowledge. <span class="nob">A personal approach.</span></h2>
+      <div class="seg" role="tablist" aria-label="About us">
+        <button class="on" data-seg="story" role="tab" aria-selected="true">Our story</button><button data-seg="vision" role="tab" aria-selected="false">Vision</button><button data-seg="mission" role="tab" aria-selected="false">Mission</button>
       </div>
-      <p class="lead">Discover the spectacular landscapes of the Karakoram and Himalaya, from accessible mountain walks and valley hikes to challenging high-altitude routes. We welcome beginners and experienced trekkers, and choose routes to suit your fitness, experience and plans.</p>
-    </div>
-    <div class="rail-wrap rv"><div class="rail pk-rail" data-cat="trek"></div></div>
-    <div class="offer rv">
-      <h3>What we offer</h3>
-      <ul><li>Experienced local trekking guides</li><li>Trek planning and route assistance</li><li>Camping and accommodation</li><li>Meals and logistics for your package</li><li>Local cultural experiences</li><li>Preparation and safety guidance</li></ul>
-    </div>
-  </div>
-</section>
-
-<!-- VIDEO BAND -->
-<section class="video-band torn" id="band1">
-  <video muted loop playsinline preload="none" data-src="" data-video="gilgit-baltistan-peaks"></video>
-  <img src="assets/img/k2-face.jpg" alt="" class="band-fallback">
-  <div class="wrap rv">
-    <h2 class="h-display">The Karakoram<span class="script">where the giants live</span></h2>
-    <p>Five of the world's fourteen 8,000-metre peaks stand in northern Pakistan. Walk among them with local guides who know every trail and every camp.</p>
-  </div>
-</section>
-
-<!-- B. SIGHTSEEING -->
-<section id="sightseeing" class="pad">
-  <div class="wrap">
-    <div class="split-head rv">
-      <div>
-        <span class="eyebrow">B · Sightseeing & Scenic Tours</span>
-        <h2 class="section-title" style="margin-top:16px"><span class="script">Discover the beauty</span>of northern Pakistan</h2>
+      <div class="seg-box">
+        <div class="seg-pane on" data-pane="story"><p>A Pakistan-based adventure and cultural travel company, built on local knowledge, a passion for the mountains and a strong bond with the communities of the Karakoram. <b>With a special connection to Shimshal Valley in Hunza</b>, we take travellers to some of Pakistan's most remarkable, less-explored places.</p></div>
+        <div class="seg-pane" data-pane="vision"><p>To become a trusted name in adventure and cultural tourism in Pakistan, offering meaningful journeys while promoting local communities, responsible tourism and the natural heritage of the mountains.</p></div>
+        <div class="seg-pane" data-pane="mission"><ul class="ticks two"><li>Authentic mountain & cultural experiences</li><li>Show travellers the hidden north</li><li>Responsible, sustainable tourism</li><li>Work for local guides & communities</li><li>Support exploration, photography & research</li></ul></div>
       </div>
-      <p class="lead">Spectacular landscapes, mountain villages, lakes and cultural destinations, with comfortable travel, photography stops and authentic local experiences along the way.</p>
+      <h3 class="why-h">Why travel with us</h3>
+      <div class="why7" id="why7"></div>
+      <a href="#contact" class="btn btn-dark">Start planning with us <span class="arr">→</span></a>
     </div>
-    <div class="dest-grid" id="destGrid"></div>
-    <h3 class="sub-h rv">Scenic tour packages</h3>
-    <div class="rail-wrap rv"><div class="rail pk-rail" data-cat="sightseeing"></div></div>
   </div>
 </section>
 
-<!-- VIDEO BAND 2 -->
-<section class="video-band torn" id="band2">
-  <video muted loop playsinline preload="none" data-video="attabad-drone"></video>
-  <img src="assets/stock-video/attabad-drone.jpg" alt="" class="band-fallback">
-  <div class="wrap rv">
-    <h2 class="h-display">Attabad Lake<span class="script">turquoise water, born in 2010</span></h2>
-    <p>A landslide dammed the Hunza River and made one of the most beautiful lakes in Asia. Take a boat out between the cliffs of Upper Hunza.</p>
-  </div>
-</section>
-
-<!-- C. CULTURE -->
-<section id="culture" class="pad alt torn to-dark">
-  <div class="wrap">
-    <div class="split-head rv">
-      <div>
-        <span class="eyebrow">C · Cultural & Heritage Tours</span>
-        <h2 class="section-title" style="margin-top:16px"><span class="script">Civilizations, traditions</span>& the cultural diversity of Pakistan</h2>
+<!-- 4 · PLAN + CONTACT + FAQ -->
+<section id="contact" class="ct">
+  <div class="wrap ct-grid">
+    <form id="enqForm" class="ct-form" novalidate>
+      <h2><span class="script">Your adventure starts here</span>Plan your journey</h2>
+      <p class="full form-lead">Tell us what you'd like to do and when. We'll send a plan and an exact quote, usually within a day.</p>
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label class="full">Which journey?<select name="trip" id="tripSelect"><option value="">Not sure yet, help me choose</option></select></label>
+      <label>When?<input name="month" type="month"></label>
+      <label>Travellers<input name="people" type="number" min="1" value="2"></label>
+      <label class="full">WhatsApp (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="full">Anything else?<textarea name="msg" rows="2" placeholder="Your interests, fitness, any special needs…"></textarea></label>
+      <div class="full form-actions"><button class="btn btn-lime" type="submit">Send enquiry <span class="arr">→</span></button><a class="btn btn-wa" href="https://wa.me/923195881466" target="_blank" rel="noopener">💬 Chat on WhatsApp</a></div>
+      <p class="form-msg full" id="formMsg" role="status"></p>
+    </form>
+    <div class="ct-side">
+      <div class="contact-cards">
+        <a class="cc" href="https://wa.me/923195881466" target="_blank" rel="noopener"><span>💬</span><div><small>WhatsApp</small><b>+92 319 5881466</b></div></a>
+        <a class="cc" href="mailto:whitehorntravels@gmail.com"><span>✉️</span><div><small>Email</small><b>whitehorntravels@gmail.com</b></div></a>
       </div>
-      <p class="lead">From the ancient Buddhist civilization of Gandhara to the distinctive Wakhi and Kalash cultures, our cultural journeys introduce you to Pakistan's history, architecture, traditional lifestyles and local communities.</p>
-    </div>
-    <p class="swipe-hint">Swipe to see more</p>
-    <div class="culture-list" id="cultureList"></div>
-    <blockquote class="philosophy rv"><span class="script">Our cultural tourism philosophy</span>We believe the best way to understand a destination is through its people, traditions and everyday life. We aim to create respectful connections between travellers and local communities, and to support the preservation of Pakistan's diverse cultural heritage.</blockquote>
-  </div>
-</section>
-
-<!-- D + E. SHIMSHAL PAMIR -->
-<section id="shimshal" class="pamir">
-  <div class="pamir-media"><video muted loop playsinline preload="none" data-video="generic-mountains-river-aerial" poster="assets/img/trek-lake.jpg"></video><div class="slides fill" data-sets="shimshal-valley,minglik-sar-shimshal-peaks,yaks" data-interval="3500"></div></div>
-  <div class="wrap pamir-inner">
-    <div class="rv">
-      <span class="eyebrow dark">D & E · Shimshal Pamir</span>
-      <h2 class="h-display" style="margin-top:18px">Climb & ride<span class="script">in Shimshal Pamir</span></h2>
-      <p class="lead light">Our special connection is Shimshal, in Upper Hunza. Climb selected 5,000 m and 6,000 m peaks with local mountain guides, or travel by yak through the high summer pastures where herding is still a way of life.</p>
-    </div>
-    <div class="pamir-cards">
-      <article class="pcard rv" id="climbing">
-        <div class="slides" data-sets="minglik-sar-shimshal-peaks,shimshal-pass" data-interval="3000"></div>
-        <div class="pbody">
-          <span class="chip">D · Mountain Climbing</span>
-          <h3>Climb the mountains of Shimshal and Pamir</h3>
-          <p>Minglik Sar and selected peaks in the 5,000–6,000 m range, planned around route conditions, technical difficulty, permits and your experience.</p>
-          <ul class="ticks"><li>Local mountain guides</li><li>Climbing & route planning</li><li>Expedition logistics & camping</li><li>Permit guidance</li><li>Acclimatisation & safety planning</li></ul>
-          <div class="pk-mini" data-cat="climb"></div>
-        </div>
-      </article>
-      <article class="pcard rv" id="yak">
-        <div class="slides" data-sets="yaks,shimshal-valley" data-interval="2800"></div>
-        <div class="pbody">
-          <span class="chip">E · Yak Safari</span>
-          <h3>Experience the traditional mountain lifestyle</h3>
-          <p>Travel through high summer pastures, visit shepherd settlements and see the close bond between Shimshal families, their yaks and the mountains.</p>
-          <ul class="ticks"><li>Traditional yak riding, where suitable</li><li>Shimshal Pamir summer pastures</li><li>Shepherd settlements & hospitality</li><li>Landscapes & photography</li><li>Learn about pastoral life</li></ul>
-          <div class="pk-mini" data-cat="yak"></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- F. WILDLIFE -->
-<section id="wildlife" class="pad">
-  <div class="wrap">
-    <div class="split-head rv">
-      <div>
-        <span class="eyebrow">F · Wildlife & Nature Photography</span>
-        <h2 class="section-title" style="margin-top:16px"><span class="script">Discover the wild side</span>of the Karakoram & Himalaya</h2>
+      <div class="seg dark" role="tablist" aria-label="Help">
+        <button class="on" data-seg="faq" role="tab" aria-selected="true">Questions</button><button data-seg="info" role="tab" aria-selected="false">Good to know</button>
       </div>
-      <p class="lead">Specialised journeys for wildlife photographers, nature lovers, birdwatchers and filmmakers. Travel into remote mountain habitats and watch remarkable wildlife in its natural home.</p>
-    </div>
-    <div class="vtrips" id="wildTrips"></div>
-    <div class="respect rv">
-      <div><span class="script">Responsible wildlife photography</span><p>We believe photography should protect nature, not disturb it.</p></div>
-      <ul class="ticks"><li>No chasing or disturbing wildlife</li><li>No feeding wild animals</li><li>A safe, respectful distance</li><li>Following protected-area rules</li><li>Respect for communities and habitats</li></ul>
-      <p class="muted small">Sightings cannot be guaranteed. They depend on season, weather, habitat and animal movements.</p>
-    </div>
-  </div>
-</section>
-
-<!-- G. RESEARCH & EXPLORATION (merged with nature volunteer trips) -->
-<section id="research" class="pad alt">
-  <div class="wrap">
-    <div class="split-head rv">
-      <div>
-        <span class="eyebrow">G · Research & Exploration</span>
-        <h2 class="section-title" style="margin-top:16px"><span class="script">Explore the mountains</span>beyond tourism</h2>
+      <div class="seg-box ct-scroll">
+        <div class="seg-pane on faq" data-pane="faq" id="faq"></div>
+        <div class="seg-pane info-list" data-pane="info" id="infoCards"></div>
       </div>
-      <p class="lead">We support research-minded journeys for researchers, students, photographers, documentary filmmakers and explorers. Our local knowledge and connections help open the way to remote communities and landscapes. Specialist support and permits depend on each project.</p>
-    </div>
-    <div class="chips-row rv"><span>🧊 Mountains & glaciers</span><span>🌾 Agriculture & traditional knowledge</span><span>🏘 Cultural heritage & community life</span><span>🦌 Biodiversity & wildlife</span><span>🐂 Traditional pastoral systems</span><span>🎥 Photography & documentaries</span><span>🧭 Remote exploration</span></div>
-    <div class="vol-intro rv">
-      <h3>Join a nature volunteer trip in Hunza</h3>
-      <p>No experience needed. Help count wildlife, birds and butterflies, and photograph glaciers, alongside a local guide and a nature expert. We teach you everything on day one.</p>
-    </div>
-    <p class="swipe-hint">Swipe to see more</p>
-    <div class="vtrips" id="vtrips"></div>
-    <div class="data-note rv">
-      <div class="big">Where do the records go?</div>
-      <p>Bird and butterfly sightings go to <b>eBird</b> and <b>iNaturalist</b>, free public databases used by scientists worldwide. Camera photos and animal counts are shared with local wildlife authorities and community groups. <b>We never publish where rare animals live.</b></p>
-    </div>
-  </div>
-</section>
-
-<!-- 4. SEASONS -->
-<section id="seasons" class="pad">
-  <div class="wrap">
-    <div class="rv sec-head">
-      <span class="eyebrow">Seasonal travel</span>
-      <h2 class="section-title" style="margin-top:16px"><span class="script">Northern Pakistan</span>through the seasons</h2>
-    </div>
-    <p class="swipe-hint">Swipe to see more</p>
-    <div class="season-grid" id="seasonGrid"></div>
-  </div>
-</section>
-
-<!-- MORE TRIPS -->
-<section id="more" class="pad alt">
-  <div class="wrap">
-    <div class="rv sec-head">
-      <span class="eyebrow">More journeys</span>
-      <h2 class="section-title" style="margin-top:16px"><span class="script">Even more</span>ways to travel with us</h2>
-    </div>
-    <div class="rail-wrap rv"><div class="rail pk-rail" data-cat="extra"></div></div>
-  </div>
-</section>
-
-<!-- 5. WHY + 2. ABOUT -->
-<section id="about" class="pad">
-  <div class="wrap">
-    <div class="story">
-      <div class="rv">
-        <span class="eyebrow">Our story</span>
-        <p class="story-text">White Horn Travels is a Pakistan-based adventure and cultural travel company, built on local knowledge, a passion for the mountains and a strong connection with the communities of the Karakoram. <em>With a special connection to Shimshal Valley in Hunza, we introduce travellers to some of Pakistan's most remarkable, less-explored places.</em></p>
-        <p class="lead">Travel is more than visiting beautiful places. It is about discovering local cultures, understanding traditional lifestyles, connecting with communities and experiencing nature responsibly.</p>
-      </div>
-      <div class="story-media rv">
-        <div class="ph ph1"><img src="assets/img/team-k2-selfie.jpg" alt="Our guide with travellers at K2 Base Camp" loading="lazy"></div>
-        <div class="ph ph2"><img src="assets/img/camp-lunch.jpg" alt="Team lunch on the Baltoro Glacier" loading="lazy"></div>
-        <div class="stat s1"><strong>7</strong><span>kinds of journeys</span></div>
-        <div class="stat s2"><strong>100%</strong><span>local guides & porters</span></div>
-      </div>
-    </div>
-    <div class="vm rv">
-      <div class="vm-card"><span class="script">Our vision</span><p>To become a trusted name in adventure and cultural tourism in Pakistan, offering meaningful journeys while promoting local communities, responsible tourism and the natural heritage of the mountains.</p></div>
-      <div class="vm-card dark"><span class="script">Our mission</span><ul class="ticks"><li>Authentic mountain and cultural experiences</li><li>Introduce travellers to the hidden places of northern Pakistan</li><li>Promote responsible, sustainable tourism</li><li>Create opportunities for local guides and mountain communities</li><li>Support exploration, photography and research in the mountains</li></ul></div>
-    </div>
-
-    <div class="rv" style="margin:100px 0 40px">
-      <span class="eyebrow">Why choose White Horn Travels</span>
-      <h2 class="section-title" style="margin-top:16px">Local knowledge. A personal approach.</h2>
-    </div>
-    <div class="why">
-      <div class="why-photo rv"><img src="assets/img/trek-group.jpg" alt="Our trekking group on the Baltoro" loading="lazy"></div>
-      <div class="why-list" id="why1"></div>
-      <div class="why-list" id="why2"></div>
-    </div>
-    <p class="closing rv">With White Horn Travels, you do not simply visit the mountains, <span class="script">you experience their stories, people and traditions.</span></p>
-  </div>
-</section>
-
-<!-- PRACTICAL + FAQ -->
-<section id="plan" class="pad alt">
-  <div class="wrap info-grid">
-    <div class="rv">
-      <h2 class="section-title" style="font-size:2.2rem"><span class="script">Good to know</span>Before you travel</h2>
-      <div class="info-cards" id="infoCards"></div>
-    </div>
-    <div class="faq rv" id="faq">
-      <h2 class="section-title" style="font-size:2.2rem;margin-bottom:12px"><span class="script">Questions?</span>Simple answers</h2>
-    </div>
-  </div>
-</section>
-
-<!-- GALLERY -->
-<section class="pad">
-  <div class="wrap">
-    <div class="rv" style="text-align:center">
-      <h2 class="section-title"><span class="script">From our trips</span>Real moments on the trail</h2>
-    </div>
-    <div class="gallery" id="gallery"></div>
-  </div>
-</section>
-
-<!-- 6 + 7. PLAN / CONTACT -->
-<section id="contact">
-  <div class="wrap">
-    <div class="enquire rv">
-      <div class="img"><div class="slides fill" data-sets="hunza-valley,k2-base-camp,shimshal-valley,deosai" data-interval="3500"></div></div>
-      <form id="enqForm" novalidate>
-        <h2><span class="script">Your adventure starts here</span>Plan your journey</h2>
-        <p class="full form-lead">Tell us about your interests, preferred dates and expectations. We'll help you find the right experience in Pakistan.</p>
-        <label>Your name<input name="name" required autocomplete="name"></label>
-        <label>Email<input name="email" type="email" required autocomplete="email"></label>
-        <label>Which journey?<select name="trip" id="tripSelect"><option value="">Not sure yet, help me choose</option></select></label>
-        <label>When?<input name="month" type="month"></label>
-        <label>Travellers<input name="people" type="number" min="1" value="2"></label>
-        <label>WhatsApp (optional)<input name="phone" type="tel" autocomplete="tel"></label>
-        <label class="full">Anything else?<textarea name="msg" placeholder="Your interests, fitness, any special needs…"></textarea></label>
-        <div class="full form-actions"><button class="btn btn-lime" type="submit">Send enquiry <span class="arr">→</span></button><a class="btn btn-wa" href="https://wa.me/923195881466" target="_blank" rel="noopener">💬 Chat on WhatsApp</a></div>
-        <p class="form-msg" id="formMsg" role="status"></p>
-      </form>
-    </div>
-    <div class="contact-cards rv">
-      <a class="cc" href="mailto:whitehorntravels@gmail.com"><span>✉️</span><div><small>Email</small><b>whitehorntravels@gmail.com</b></div></a>
-      <a class="cc" href="https://wa.me/923195881466" target="_blank" rel="noopener"><span>💬</span><div><small>WhatsApp</small><b>+92 319 5881466</b></div></a>
-      <div class="cc"><span>📍</span><div><small>Location</small><b>Pakistan · Shimshal & Hunza</b></div></div>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a href="#top" class="logo"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:34px"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 28l8.5-12 5 7 4-5.5L33 28z" fill="#d6e86a"/></svg><div>White Horn Travels<small>Discover the Extraordinary</small></div></a>
-        <p style="font-size:.9rem;max-width:36ch">Trekking, climbing, yak safaris, cultural tours and wildlife photography across northern Pakistan.</p>
-        <p style="margin-top:16px;font-size:.9rem">✉️ <a href="mailto:whitehorntravels@gmail.com">whitehorntravels@gmail.com</a><br>💬 <a href="https://wa.me/923195881466" target="_blank" rel="noopener">+92 319 5881466</a><br>📍 Pakistan</p>
-        <div class="socials"><a href="#contact">Instagram</a><a href="#contact">Facebook</a><a href="#contact">LinkedIn</a></div>
-      </div>
-      <div><h5>Experiences</h5><ul><li><a href="#trekking">Trekking & hiking</a></li><li><a href="#sightseeing">Sightseeing</a></li><li><a href="#culture">Culture & heritage</a></li><li><a href="#climbing">Mountain climbing</a></li><li><a href="#yak">Yak safari</a></li><li><a href="#wildlife">Wildlife photography</a></li><li><a href="#research">Research & exploration</a></li></ul></div>
-      <div><h5>Destinations</h5><ul><li><a href="#trekking">K2 & Baltoro</a></li><li><a href="#shimshal">Shimshal Pamir</a></li><li><a href="#sightseeing">Hunza & Skardu</a></li><li><a href="#culture">Kalash & Swat</a></li></ul></div>
-      <div><h5>Help</h5><ul><li><a href="#seasons">When to go</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact us</a></li><li><a href="credits.html">Photo & video credits</a></li></ul></div>
-    </div>
-    <div class="foot-bottom"><span>© 2026 White Horn Travels. Prices are indicative per person.</span><span>Discover the Extraordinary 🏔</span></div>
+<footer class="f3">
+  <div class="wrap f3-row">
+    <a href="#top" class="logo"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:34px"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 28l8.5-12 5 7 4-5.5L33 28z" fill="#d6e86a"/></svg><div>White Horn Travels<small>Discover the Extraordinary</small></div></a>
+    <nav class="f3-links"><a href="#j-trek">Trekking</a><a href="#j-sightseeing">Sightseeing</a><a href="#j-culture">Culture</a><a href="#j-climb">Climbing</a><a href="#j-yak">Yak safari</a><a href="#j-wildlife">Wildlife</a><a href="#j-research">Research</a><a href="#j-seasons">When to go</a></nav>
+    <div class="socials"><a href="#contact">Instagram</a><a href="#contact">Facebook</a><a href="#contact">LinkedIn</a></div>
   </div>
+  <div class="wrap foot-bottom"><span>© 2026 White Horn Travels · Prices are indicative per person · <a href="credits.html">Photo & video credits</a></span><span>✉️ <a href="mailto:whitehorntravels@gmail.com">whitehorntravels@gmail.com</a> · 💬 <a href="https://wa.me/923195881466" target="_blank" rel="noopener">+92 319 5881466</a></span></div>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="modal-box" id="modalBox"></div></div>
-<a href="#contact" class="m-cta" id="mCta"><span>Ready for the mountains?</span><span class="btn btn-lime">Plan my trip</span></a>
+<a href="https://wa.me/923195881466" target="_blank" rel="noopener" class="wa-fab" id="waFab" aria-label="Chat with us on WhatsApp">💬<span>Chat with us</span></a>
+<div class="m-cta" id="mCta"><a class="btn btn-wa" href="https://wa.me/923195881466" target="_blank" rel="noopener">💬 WhatsApp</a><a href="#contact" class="btn btn-lime">Plan my trip</a></div>
 
-<script src="js/media.js?v=22"></script>
-<script src="js/packages.js?v=22"></script>
-<script src="js/data.js?v=22"></script>
-<script src="js/main.js?v=22"></script>
+<script src="js/media.js?v=23"></script>
+<script src="js/packages.js?v=23"></script>
+<script src="js/data.js?v=23"></script>
+<script src="js/main.js?v=23"></script>
 </body>
 </html>
