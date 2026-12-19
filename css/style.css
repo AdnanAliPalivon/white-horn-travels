@@ -1049,3 +1049,63 @@ footer.f3{margin-top:0;padding:34px 0 22px}
   .jx-tabs{margin-inline:-20px;padding-inline:20px}
 }
 main{overflow-x:clip}
+
+/* v3.1 · extra-compact phones: aim for ~4 screens */
+@media (max-width:560px){
+  /* journeys */
+  .jx{padding:36px 0 28px}
+  .jx-head{margin-bottom:12px}
+  .jx-head .section-title{font-size:1.75rem}
+  .jx-head .section-title .script{font-size:1.05em}
+  .jx-sub{display:none}
+  .jx-tabs{margin-bottom:12px}
+  .jx-tabs button{padding:9px 13px;font-size:.84rem}
+  .jx-body{gap:12px}
+  .jx-text{padding:14px 16px;gap:6px}
+  .jx-text p,.jx-chips{display:none}
+  .jx-text h3{font-size:1.05rem}
+  .jx-cta{padding-top:4px}
+  .jx-cta .btn{padding:4px 4px 4px 16px;font-size:.84rem}
+  .jx-cta .btn .arr{width:32px;height:32px}
+  .btn-round{width:42px;height:42px;font-size:1rem}
+  .jc-media,.jc-info .jc-media{height:130px}
+  .jc-body{padding:12px 14px;gap:4px}
+  .jc-body p{-webkit-line-clamp:2}
+  .jc-foot{padding-top:8px}
+  /* about */
+  .ab{padding:36px 0 32px}
+  .ab-grid{gap:16px}
+  .ab-media{min-height:150px;order:0;border-radius:20px}
+  .ab-stats,.ab-quote{display:none}
+  .ab-copy{gap:12px}
+  .ab-copy .eyebrow{display:none}
+  .ab-copy .section-title{font-size:1.6rem}
+  .seg button{padding:7px 13px;font-size:.8rem}
+  .seg-pane p{font-size:.9rem}
+  .why-h{margin-top:0}
+  .why7{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:8px;margin-inline:-20px;padding:0 20px;width:auto;align-self:stretch}
+  .why7::-webkit-scrollbar{display:none}
+  .w7{flex:0 0 210px;scroll-snap-align:start;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+  .w7 small{display:block;font-size:.74rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ab-copy>.btn{display:none}
+  /* plan + contact */
+  .ct{padding:32px 0 28px}
+  .ct-grid{gap:14px}
+  .ct-form{padding:22px 18px;gap:9px}
+  .ct-form h2{font-size:1.5rem}
+  .ct-form .form-lead{display:none}
+  .ct-form label{font-size:.72rem;gap:4px}
+  .ct-form input,.ct-form select,.ct-form textarea{padding:9px 11px;font-size:16px;border-radius:12px}
+  .ct-form textarea{min-height:44px}
+  .ct-form .form-actions .btn{flex:1;justify-content:center}
+  .ct-form .form-actions .btn-wa{display:none}
+  .ct-form .form-msg:empty{display:none}
+  .ct .contact-cards{display:none}
+  .ct-scroll{max-height:250px;padding:2px 16px}
+  /* footer */
+  footer.f3{padding:24px 0 96px}
+  .f3-links{display:none}
+  .f3-row{flex-direction:row;align-items:center}
+  .f3 .foot-bottom{margin-top:14px;flex-direction:column;font-size:.74rem}
+}
+.ab-grid>*{min-width:0}
