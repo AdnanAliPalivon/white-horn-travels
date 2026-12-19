@@ -242,6 +242,19 @@ window.MEDIA = {
    "assets/stock/upper-hunza-wakhi/05.jpg",
    "assets/stock/upper-hunza-wakhi/06.jpg"
   ],
+  "wildlife-blue-sheep": [
+   "assets/stock/wildlife-blue-sheep/01.jpg",
+   "assets/stock/wildlife-blue-sheep/02.jpg",
+   "assets/stock/wildlife-blue-sheep/03.jpg",
+   "assets/stock/wildlife-blue-sheep/04.jpg",
+   "assets/stock/wildlife-blue-sheep/05.jpg"
+  ],
+  "wildlife-brown-bear": [
+   "assets/stock/wildlife-brown-bear/01.jpg",
+   "assets/stock/wildlife-brown-bear/02.jpg",
+   "assets/stock/wildlife-brown-bear/03.jpg",
+   "assets/stock/wildlife-brown-bear/04.jpg"
+  ],
   "wildlife-golden-eagle-birds": [
    "assets/stock/wildlife-golden-eagle-birds/01.jpg",
    "assets/stock/wildlife-golden-eagle-birds/02.jpg",
@@ -258,6 +271,11 @@ window.MEDIA = {
    "assets/stock/wildlife-ibex/05.jpg",
    "assets/stock/wildlife-ibex/06.jpg"
   ],
+  "wildlife-marco-polo-sheep": [
+   "assets/stock/wildlife-marco-polo-sheep/01.jpg",
+   "assets/stock/wildlife-marco-polo-sheep/02.jpg",
+   "assets/stock/wildlife-marco-polo-sheep/03.jpg"
+  ],
   "wildlife-marmot": [
    "assets/stock/wildlife-marmot/01.jpg",
    "assets/stock/wildlife-marmot/02.jpg",
@@ -265,6 +283,12 @@ window.MEDIA = {
    "assets/stock/wildlife-marmot/04.jpg",
    "assets/stock/wildlife-marmot/05.jpg",
    "assets/stock/wildlife-marmot/06.jpg"
+  ],
+  "wildlife-snow-leopard": [
+   "assets/stock/wildlife-snow-leopard/01.jpg",
+   "assets/stock/wildlife-snow-leopard/02.jpg",
+   "assets/stock/wildlife-snow-leopard/03.jpg",
+   "assets/stock/wildlife-snow-leopard/04.jpg"
   ],
   "yaks": [
    "assets/stock/yaks/01.jpg",

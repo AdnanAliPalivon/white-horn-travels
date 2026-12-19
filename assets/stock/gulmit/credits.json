@@ -1,30 +1,30 @@
 [
   {
     "file": "01.jpg",
-    "title": "Gul-e-Gilmit, Upper Hunza.jpg",
-    "author": "Fassi Farooq",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Gul-e-Gilmit,_Upper_Hunza.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "note": "Gulmit with the Hunza (Khunjerab) River and Attabad Lake, seen from Ondra Fort in autumn. Source: Wikimedia Commons. Resized and re-encoded as JPEG."
-  },
-  {
-    "file": "02.jpg",
     "title": "Gulmit hunza best.jpg",
     "author": "Baqhusbti",
     "source_url": "https://commons.wikimedia.org/wiki/File:Gulmit_hunza_best.jpg",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-    "note": "Gulmit town, Gojal. Source: Wikimedia Commons. Resized and re-encoded as JPEG."
+    "note": "Gulmit town, Gojal, with the Passu Cones behind. Source: Wikimedia Commons. Resized and re-encoded as JPEG."
   },
   {
-    "file": "03.jpg",
+    "file": "02.jpg",
     "title": "A view of Gulmit during autumn season.jpg",
     "author": "Noorpamiri",
     "source_url": "https://commons.wikimedia.org/wiki/File:A_view_of_Gulmit_during_autumn_season.jpg",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "note": "Gulmit in autumn. Source: Wikimedia Commons. Resized and re-encoded as JPEG."
+  },
+  {
+    "file": "03.jpg",
+    "title": "Gulmit Attabad Lake.jpg",
+    "author": "Taseer Beyg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gulmit_Attabad_Lake.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "note": "Gulmit and the river seen from Ondra Fort, with a silhouetted figure and the Passu Cones in the distance. Source: Wikimedia Commons. Resized and re-encoded as JPEG."
   },
   {
     "file": "04.jpg",
