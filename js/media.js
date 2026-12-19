@@ -316,9 +316,39 @@ window.MEDIA = {
    "tags": "atabad lake, hunza pakistan attabad lake, hunza, gilgit-baltistan (per title)"
   },
   {
+   "file": "assets/stock-video/deosai-sheosar-lake.mp4",
+   "poster": "assets/stock-video/deosai-sheosar-lake.jpg",
+   "tags": "sheosar lake in deosai plains, pakistan sheosar lake, deosai plains"
+  },
+  {
+   "file": "assets/stock-video/generic-cherry-blossom-mountains.mp4",
+   "poster": "assets/stock-video/generic-cherry-blossom-mountains.jpg",
+   "tags": "cherry blossom close-up with mountain view generic - cherry blossom with snowy rocky peaks; location not stated (uploader is pakistan-based, unverified)"
+  },
+  {
+   "file": "assets/stock-video/generic-glacier-crevasse-aerial.mp4",
+   "poster": "assets/stock-video/generic-glacier-crevasse-aerial.jpg",
+   "tags": "dramatic glacial crevasse aerial view generic glacier/crevasses, location not stated (likely alps) - not pakistan"
+  },
+  {
+   "file": "assets/stock-video/generic-ibex-snow-slope.mp4",
+   "poster": "assets/stock-video/generic-ibex-snow-slope.jpg",
+   "tags": "wild ibex on snowy mountain slope generic - wild alpine ibex on snow slope; not pakistan (uploader films in the swiss alps)"
+  },
+  {
+   "file": "assets/stock-video/generic-mountaineers-snowy-ridge.mp4",
+   "poster": "assets/stock-video/generic-mountaineers-snowy-ridge.jpg",
+   "tags": "aerial view of mountaineers on snowy ridge generic - roped mountaineers on snowy ridge at sunrise; location not stated"
+  },
+  {
    "file": "assets/stock-video/generic-mountains-river-aerial.mp4",
    "poster": "assets/stock-video/generic-mountains-river-aerial.jpg",
    "tags": "aerial - himalayas, karakorum, hindu kush generic-mountains: arid mountain valley with river; title names the three ranges (which meet near jaglot, gilgit-baltistan) but the exact location is not stated - do not caption as a specific place"
+  },
+  {
+   "file": "assets/stock-video/generic-photographer-tripod-hilltop.mp4",
+   "poster": "assets/stock-video/generic-photographer-tripod-hilltop.jpg",
+   "tags": "a person with a backpack and tripod on a hill generic green hilltop, location not stated - not pakistan"
   },
   {
    "file": "assets/stock-video/generic-yaks.mp4",
@@ -331,6 +361,16 @@ window.MEDIA = {
    "tags": "majestic snowy peaks in gilgit-baltistan snowy peaks in clouds, gilgit-baltistan (per title; specific peak not named)"
   },
   {
+   "file": "assets/stock-video/hero-karakoram-gilgit-baltistan.mp4",
+   "poster": "assets/stock-video/hero-karakoram-gilgit-baltistan.jpg",
+   "tags": "gilgit-baltistan gilgit-baltistan (page: 'aerial view of snow-covered mountains and foggy valley at dawn'; specific town not stated)"
+  },
+  {
+   "file": "assets/stock-video/hero-karakoram-hunza.mp4",
+   "poster": "assets/stock-video/hero-karakoram-hunza.jpg",
+   "tags": "aerial view of autumnal hunza valley and karakoram highway hunza valley, karakoram highway (autumn), gilgit-baltistan"
+  },
+  {
    "file": "assets/stock-video/hunza-altit-aerial.mp4",
    "poster": "assets/stock-video/hunza-altit-aerial.jpg",
    "tags": "aerial filming over altit fort, hunza altit village/altit fort area and hunza river valley, hunza, gilgit-baltistan (per title/description)"
@@ -341,9 +381,39 @@ window.MEDIA = {
    "tags": "aerial view of autumnal hunza valley and karakoram highway hunza valley in autumn with the karakoram highway (per title; exact village not stated)"
   },
   {
+   "file": "assets/stock-video/hunza-autumn-village-aerial.mp4",
+   "poster": "assets/stock-video/hunza-autumn-village-aerial.jpg",
+   "tags": "pakistan hunza valley hunza valley, pakistan - drone over village in autumn gold"
+  },
+  {
+   "file": "assets/stock-video/hunza-nagar-peaks-timelapse.mp4",
+   "poster": "assets/stock-video/hunza-nagar-peaks-timelapse.jpg",
+   "tags": "timelapse mountains hunza nagar pakistan snow peaks, hunza-nagar, pakistan (timelapse clouds)"
+  },
+  {
+   "file": "assets/stock-video/hunza-orchard-rakaposhi-view.mp4",
+   "poster": "assets/stock-video/hunza-orchard-rakaposhi-view.jpg",
+   "tags": "scenic hunza valley with rakaposhi view hunza valley, pakistan - orchard tree with clouded rakaposhi behind (portrait source)"
+  },
+  {
    "file": "assets/stock-video/lahore-badshahi-drone.mp4",
    "poster": "assets/stock-video/lahore-badshahi-drone.jpg",
    "tags": "drone footage of the badshahi mosque badshahi mosque, lahore (per title/description; visually confirmed)"
+  },
+  {
+   "file": "assets/stock-video/lahore-fort-courtyard.mp4",
+   "poster": "assets/stock-video/lahore-fort-courtyard.jpg",
+   "tags": "vibrant scene at historic lahore fort courtyard lahore fort courtyard area with badshahi minaret, visitors at distance; portrait 720x1280, only 6.7 s long"
+  },
+  {
+   "file": "assets/stock-video/lahore-wazir-khan-mosque-interior.mp4",
+   "poster": "assets/stock-video/lahore-wazir-khan-mosque-interior.jpg",
+   "tags": "a video montage of old structures wazir khan mosque, lahore (page description); prayer-hall mihrab panning up to painted fresco dome"
+  },
+  {
+   "file": "assets/stock-video/mankiala-stupa-aerial.mp4",
+   "poster": "assets/stock-video/mankiala-stupa-aerial.jpg",
+   "tags": "aerial view of buddhist mankiala stupa mankiala stupa (gandhara-era buddhist stupa), near rawalpindi, punjab, pakistan; top-down drone. not taxila/takht-i-bahi."
   },
   {
    "file": "assets/stock-video/nanga-parbat-fairy-meadows.mp4",
@@ -351,14 +421,54 @@ window.MEDIA = {
    "tags": "nanga parbat nanga parbat with pakistani flag and wooden huts in foreground - consistent with fairy meadows (title names nanga parbat only)"
   },
   {
+   "file": "assets/stock-video/northern-pakistan-binoculars-explorer.mp4",
+   "poster": "assets/stock-video/northern-pakistan-binoculars-explorer.jpg",
+   "tags": "exploring mountain vistas in northern pakistan northern pakistan (exact place not stated); man with binoculars above forested valley"
+  },
+  {
+   "file": "assets/stock-video/pakistan-tandoor-bread.mp4",
+   "poster": "assets/stock-video/pakistan-tandoor-bread.jpg",
+   "tags": "traditional pakistani bread making process street tandoor bakery, pakistan (city not stated; not necessarily the north); portrait 720x1280"
+  },
+  {
+   "file": "assets/stock-video/pakistan-terraced-fields-blossom-aerial.mp4",
+   "poster": "assets/stock-video/pakistan-terraced-fields-blossom-aerial.jpg",
+   "tags": "green terraced fields and village terraced fields and village with spring blossom; tagged pakistan only (exact valley not stated; looks like gilgit-baltistan but unverified)"
+  },
+  {
    "file": "assets/stock-video/rakaposhi-drone.mp4",
    "poster": "assets/stock-video/rakaposhi-drone.jpg",
    "tags": "rakaposhi mountain drone view hunza/nagar valley towards rakaposhi (per title/description \"hunza valley\")"
   },
   {
+   "file": "assets/stock-video/rakaposhi-hunza-camp-view.mp4",
+   "poster": "assets/stock-video/rakaposhi-hunza-camp-view.jpg",
+   "tags": "scenic view of rakaposhi in hunza valley rakaposhi from hunza valley, pakistan (camp tents in foreground)"
+  },
+  {
+   "file": "assets/stock-video/skardu-autumn-town-aerial.mp4",
+   "poster": "assets/stock-video/skardu-autumn-town-aerial.jpg",
+   "tags": "golden mountain town aerial skardu, gilgit-baltistan (per page tags only; no description) - autumn poplars and morning mist over town"
+  },
+  {
+   "file": "assets/stock-video/skardu-katpana-cold-desert-aerial.mp4",
+   "poster": "assets/stock-video/skardu-katpana-cold-desert-aerial.jpg",
+   "tags": "desert and snow mountains katpana (cold) desert, skardu - autumn poplars, dunes, mountains (page description names katpana desert)"
+  },
+  {
    "file": "assets/stock-video/skardu-kharpocho-fort.mp4",
    "poster": "assets/stock-video/skardu-kharpocho-fort.jpg",
    "tags": "kharpocho fort skardu kharpocho fort on its rock above skardu, baltistan (per title)"
+  },
+  {
+   "file": "assets/stock-video/swat-mahodand-lake.mp4",
+   "poster": "assets/stock-video/swat-mahodand-lake.jpg",
+   "tags": "reel of mahodhand lake in sawat valley, pakistan mahodand lake, upper swat (ushu valley, beyond kalam), pakistan; portrait 720x1280 source"
+  },
+  {
+   "file": "assets/stock-video/swat-river-valley-aerial.mp4",
+   "poster": "assets/stock-video/swat-river-valley-aerial.jpg",
+   "tags": "scenic aerial view of swat river valley swat river, swat valley, northern pakistan (overcast, river with green fields)"
   }
  ]
 };

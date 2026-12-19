@@ -49,7 +49,7 @@
 
   /* ---------- videos: pick a matching stock clip, load when near, play when visible ---------- */
   const findVideo = keys => {
-    for (const k of keys.split('|')) { const v = (M.videos || []).find(v => v.file.split('/').pop() === k + '.mp4') || (M.videos || []).find(v => (v.file + ' ' + (v.tags || '')).toLowerCase().includes(k)); if (v) return v; }
+    for (const k of String(keys || '').split('|').filter(Boolean)) { const v = (M.videos || []).find(v => v.file.split('/').pop() === k + '.mp4') || (M.videos || []).find(v => (v.file + ' ' + (v.tags || '')).toLowerCase().includes(k)); if (v) return v; }
     return null;
   };
   const vio = new IntersectionObserver(es => es.forEach(en => {
@@ -57,7 +57,7 @@
     if (en.isIntersecting) { if (!v.getAttribute('src') && v.dataset.chosen) v.src = v.dataset.chosen; if (!reduce) v.play().catch(() => {}); }
     else v.pause();
   }), { rootMargin: '200px' });
-  const heroPick = findVideo('hunza-autumn-kkh-aerial|hunza-altit-aerial');
+  const heroPick = findVideo(D.heroVideo || 'hunza-autumn-kkh-aerial');
   const heroV = $('.hero-bg');
   if (heroPick && heroV) { heroV.innerHTML = `<source src="${heroPick.file}" type="video/mp4">`; if (heroPick.poster) heroV.poster = heroPick.poster; heroV.load(); }
 
@@ -65,98 +65,100 @@
   const ALL = [...D.packages, ...(D.extras || []), ...(D.volunteer || [])];
   const byId = id => ALL.find(t => t.id === id);
   const esc = s => String(s).replace(/"/g, '&quot;');
+  const V = D.vids || {};
+  // a background clip over the slideshow; it fades in once it is actually playing
   const vtag = v => v ? `<video class="tile-video" data-video="${v}" muted loop playsinline preload="none" aria-hidden="true"></video>` : '';
   const pill = id => { const t = byId(id); return t ? `<button class="pk-pill" data-id="${t.id}">${t.name} · ${t.days}d <b>from ${money(t.price)}</b></button>` : ''; };
 
-  /* ---------- cards ---------- */
-  // a bookable package: whole card opens details; "Enquire" jumps to the form with the trip chosen
-  const jcard = t => `
-    <article class="jc" data-id="${t.id}" tabindex="0" aria-label="${esc(t.name)}, ${t.days} days, from ${money(t.price)}">
-      <div class="jc-media">${slidesHTML(t.media, 4)}<div class="tags"><span class="chip">${t.days} days</span>${t.diff ? `<span class="chip dark">${diffLabel[t.diff]}</span>` : ''}</div>${t.vol ? '<span class="chip vol">Volunteer</span>' : ''}</div>
-      <div class="jc-body">
+  /* ---------- immersive cards: the photo / video IS the card, text sits on it ---------- */
+  const vc = t => `
+    <article class="vc" data-id="${t.id}" tabindex="0" aria-label="${esc(t.name)}, ${t.days} days, from ${money(t.price)}">
+      <div class="vc-bg">${slidesHTML(t.media, 4)}${vtag(V[t.id])}</div>
+      <div class="vc-top"><span class="chip">${t.days} days</span>${t.diff ? `<span class="chip dark">${diffLabel[t.diff]}</span>` : ''}${t.vol ? '<span class="chip lime">Volunteer</span>' : ''}</div>
+      <div class="vc-bot">
+        <small class="vc-when">☀️ ${t.when}</small>
         <h4>${t.name}</h4><p>${t.short}</p>
-        <div class="jc-when">☀️ ${t.when}</div>
-        <div class="jc-foot"><div class="price"><small>from</small>${money(t.price)}</div>
-          <div class="jc-btns"><span class="lnk">Details</span><a href="#contact" class="btn-mini" data-enquire="${esc(t.name)}">Enquire</a></div></div>
+        <div class="vc-foot"><span class="price"><small>from</small>${money(t.price)}</span>
+          <span class="vc-btns"><span class="lnk">Details</span><a href="#contact" class="btn-mini" data-enquire="${esc(t.name)}">Enquire</a></span></div>
       </div>
     </article>`;
-  // an information card (culture, place, season): opens a short info sheet
-  const icard = (kind, i, title, sub, media, video, extra = '') => `
-    <article class="jc jc-info" data-info="${kind}:${i}" tabindex="0" aria-label="${esc(title)}">
-      <div class="jc-media">${slidesHTML(media, 4)}${vtag(video)}</div>
-      <div class="jc-body"><span class="kind">${{ culture: 'Culture', place: 'Place we visit', season: 'Season', custom: 'Your own project' }[kind]}</span><h4>${title}</h4><p>${sub}</p>${extra}
-        <div class="jc-foot"><span class="lnk">Read more</span><a href="#contact" class="btn-mini" data-enquire="${esc(kind === 'custom' ? 'Research / documentary project' : title)}">Ask us</a></div></div>
+  // culture, place, season or custom project: opens a short info sheet
+  const vi = (kind, i, title, sub, media, video) => `
+    <article class="vc vc-info" data-info="${kind}:${i}" tabindex="0" aria-label="${esc(title)}">
+      <div class="vc-bg">${slidesHTML(media, 4)}${vtag(video)}</div>
+      <div class="vc-top"><span class="chip">${{ culture: 'Culture', place: 'Place we visit', season: 'Season', custom: 'Your own project' }[kind]}</span></div>
+      <div class="vc-bot"><h4>${title}</h4><p>${sub}</p>
+        <div class="vc-foot"><span class="lnk">Read more</span><a href="#contact" class="btn-mini" data-enquire="${esc(kind === 'custom' ? 'Research / documentary project' : title)}">Ask us</a></div></div>
     </article>`;
 
-  const tabItems = key => {
-    const P = c => D.packages.filter(t => t.cat === c);
-    switch (key) {
-      case 'sightseeing': return P('sightseeing').map(jcard).join('') + D.destinations.map((d, i) => icard('place', i, d.name, d.line, d.media, d.video)).join('');
-      case 'culture': return D.culture.map((c, i) => icard('culture', i, c.title.replace(/ — .*/, ''), c.sub, c.media, c.video)).join('') + P('culture').map(jcard).join('');
-      case 'yak': return P('yak').map(jcard).join('') + ['wakhi-culture-upper-hunza', 'wildlife-shimshal-pamir', 'shimshal-pass-trek'].map(byId).filter(Boolean).map(jcard).join('');
-      case 'research': return (D.volunteer || []).map(jcard).join('') + icard('custom', 0, 'Research & documentary support', 'Glaciers, pastoral life, biodiversity or a film: tell us your project and we arrange access, guides and logistics.', ['shimshal-pass', 'baltoro-concordia', 'upper-hunza-wakhi']);
-      case 'seasons': return D.seasons.map((s, i) => icard('season', i, `${s.icon} ${s.name.replace(/ — .*/, '')}`, s.months, s.media)).join('') + P('seasonal').map(jcard).join('');
-      case 'extra': return (D.extras || []).map(jcard).join('');
-      default: return P(key).map(jcard).join('');
-    }
-  };
+  const P = c => D.packages.filter(t => t.cat === c);
+  const SECTIONS = [
+    { id: 'trekking', keys: ['trek'], items: () => P('trek').map(vc) },
+    { id: 'sightseeing', keys: ['sightseeing'], alt: true, items: () => [...P('sightseeing').map(vc), ...D.destinations.map((d, i) => vi('place', i, d.name, d.line, d.media, V['place:' + d.name] || d.video))] },
+    { id: 'culture', keys: ['culture'], items: () => [...D.culture.map((c, i) => vi('culture', i, c.title.replace(/ — .*/, ''), c.sub, c.media, V['culture:' + c.id] || c.video)), ...P('culture').map(vc)] },
+    { id: 'shimshal', keys: ['climb', 'yak'], dark: true, items: () => [...P('yak'), ...P('climb'), ...['wakhi-culture-upper-hunza', 'wildlife-shimshal-pamir', 'shimshal-pass-trek'].map(byId).filter(Boolean)].map(vc) },
+    { id: 'wildlife', keys: ['wildlife'], items: () => P('wildlife').map(vc) },
+    { id: 'research', keys: ['research'], alt: true, items: () => [...(D.volunteer || []).map(vc), vi('custom', 0, 'Research & documentary support', 'Glaciers, pastoral life, biodiversity or a film: we arrange access, guides and logistics.', ['shimshal-pass', 'baltoro-concordia', 'upper-hunza-wakhi'], V.research)] },
+    { id: 'seasons', keys: ['seasons'], items: () => [...D.seasons.map((s, i) => vi('season', i, `${s.icon} ${s.name.replace(/ — .*/, '')}`, s.months + ' · ' + s.name.replace(/.* — /, ''), s.media, V['season:' + i])), ...P('seasonal').map(vc)] },
+    { id: 'more', keys: ['extra'], alt: true, items: () => (D.extras || []).map(vc) },
+  ];
+  const tab = k => D.tabs.find(t => t.key === k);
+  const secOf = k => SECTIONS.find(s => s.keys.includes(k)).id;
   const minPrice = key => {
-    const pool = { sightseeing: ['sightseeing'], seasons: ['seasonal'] }[key] || [key];
-    const list = key === 'extra' ? D.extras : key === 'research' ? D.volunteer : D.packages.filter(t => pool.includes(t.cat));
+    const list = key === 'extra' ? D.extras : key === 'research' ? D.volunteer : key === 'seasons' ? P('seasonal') : P(key);
     const ps = (list || []).map(t => t.price).filter(Boolean); return ps.length ? Math.min(...ps) : 0;
   };
 
-  /* ---------- hero finder + explorer tabs ---------- */
-  const TABS = D.tabs, tabsEl = $('#jxTabs'), panel = $('#jxPanel');
-  $('#finder').innerHTML = TABS.filter(t => t.key !== 'seasons').map(t => `<a href="#j-${t.key}" class="fnd"><span class="ic">${t.icon}</span><b>${t.label}</b><small>${minPrice(t.key) ? 'from ' + money(minPrice(t.key)) : ''}</small></a>`).join('');
-  tabsEl.innerHTML = TABS.map((t, i) => `<button role="tab" id="tab-${t.key}" data-tab="${t.key}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}"><span>${t.icon}</span>${t.label}</button>`).join('');
+  /* ---------- "What would you like to do?": tall video cards under the hero ---------- */
+  $('#svcGrid').innerHTML = D.tabs.filter(t => t.key !== 'seasons').map(t => `
+    <a class="sv rv" href="#${secOf(t.key)}">
+      <div class="vc-bg">${slidesHTML(t.media, 3)}${vtag(V['svc:' + t.key])}</div>
+      <span class="sv-ic" aria-hidden="true">${t.icon}</span>
+      <div class="sv-bot"><small>${t.letter.replace(/^[A-G] · /, '')}</small><h3>${t.label}</h3>
+        <span class="sv-meta">${minPrice(t.key) ? `from <b>${money(minPrice(t.key))}</b>` : ''}<i aria-hidden="true">→</i></span></div>
+    </a>`).join('');
+
+  /* ---------- one section per service, each with a rail of video cards ---------- */
+  $('#sections').innerHTML = SECTIONS.map(s => {
+    const ts = s.keys.map(tab), t = ts[0], items = s.items(), n = items.length, label = ts.map(x => x.label).join(' & ');
+    return `
+    <section id="${s.id}" class="svc${s.dark ? ' dark' : ''}${s.alt ? ' alt' : ''}">
+      <div class="wrap">
+        <div class="svc-head rv">
+          <div class="svc-title">
+            <span class="svc-letter">${ts.map(x => x.letter).join('  ·  ')}</span>
+            <h2>${s.title || (s.id === 'shimshal' ? 'Climb & ride in the Shimshal Pamir' : t.title)}</h2>
+          </div>
+          <div class="svc-side">
+            <p>${ts.map(x => x.text).join(' ')}</p>
+            ${t.chips ? `<div class="svc-chips">${t.chips.map(c => `<span>${c}</span>`).join('')}</div>` : ''}
+            <div class="svc-cta"><a href="#contact" class="btn ${s.dark ? 'btn-lime' : 'btn-dark'}" data-enquire-cat="${esc(label)}">Get a free quote <span class="arr">→</span></a>
+              <a class="btn-round" href="https://wa.me/${D.whatsapp}?text=${encodeURIComponent('Hello White Horn Travels, I am interested in: ' + label)}" target="_blank" rel="noopener" aria-label="Ask about ${esc(label)} on WhatsApp">💬</a>
+              <span class="svc-count">${n} ${n === 1 ? 'option' : 'options'}</span></div>
+          </div>
+        </div>
+        <div class="rail-wrap"><div class="rail vc-rail">${items.join('')}</div>
+          <button class="rail-btn prev" aria-label="Scroll left">‹</button><button class="rail-btn next" aria-label="Scroll right">›</button></div>
+        ${ts.map(x => x.note).filter(Boolean).map(nt => `<p class="svc-note">${nt}</p>`).join('')}
+      </div>
+    </section>`;
+  }).join('');
+  $$('.svc .rail-wrap').forEach(w => {
+    const rail = $('.rail', w), prev = $('.prev', w), next = $('.next', w);
+    [prev, next].forEach(b => b.onclick = () => rail.scrollBy({ left: (b === prev ? -1 : 1) * rail.clientWidth * .8, behavior: 'smooth' }));
+    const upd = () => { prev.disabled = rail.scrollLeft < 8; next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8; };
+    rail.addEventListener('scroll', upd, { passive: true }); requestAnimationFrame(upd);
+  });
+
   const releaseShows = root => $$('.slides', root).forEach(el => { const s = shows.get(el); if (s) { clearInterval(s.t); shows.delete(el); sio.unobserve(el); } });
+  const saveData = navigator.connection && navigator.connection.saveData;
   const wireVideos = root => $$('video[data-video]', root).forEach(v => {
-    if (v.classList.contains('tile-video') && matchMedia('(max-width:560px)').matches) return;
-    const pick = findVideo(v.dataset.video); if (!pick) return;
+    const pick = !saveData && findVideo(v.dataset.video);
+    if (!pick) { v.hidden = true; return; }
     v.dataset.chosen = pick.file; if (pick.poster) v.poster = pick.poster;
     v.addEventListener('playing', () => v.classList.add('playing'));
     vio.observe(v);
   });
-  let current = '';
-  const showTab = (key, focus) => {
-    const t = TABS.find(x => x.key === key) || TABS[0]; if (t.key === current) return; current = t.key;
-    $$('button', tabsEl).forEach(b => { const on = b.dataset.tab === t.key; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on) { tabsEl.scrollTo({ left: b.offsetLeft - (tabsEl.clientWidth - b.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' }); focus && b.focus({ preventScroll: true }); } });
-    panel.setAttribute('aria-labelledby', 'tab-' + t.key);
-    releaseShows(panel); $$('video', panel).forEach(v => vio.unobserve(v));
-    panel.innerHTML = `
-      <div class="jx-body">
-        <aside class="jx-aside">
-          ${slidesHTML(t.media, 4)}
-          <div class="jx-text">
-            <span class="jx-letter">${t.letter}</span><h3>${t.title}</h3><p>${t.text}</p>
-            ${t.ticks ? `<ul class="ticks">${t.ticks.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
-            ${t.chips ? `<div class="jx-chips">${t.chips.map(x => `<span>${x}</span>`).join('')}</div>` : ''}
-            ${t.note ? `<p class="jx-note">${t.note}</p>` : ''}
-            <div class="jx-cta"><a href="#contact" class="btn btn-lime" data-enquire-cat="${esc(t.label)}">Get a free quote <span class="arr">→</span></a><a class="btn-round" href="https://wa.me/${D.whatsapp}?text=${encodeURIComponent('Hello White Horn Travels, I am interested in: ' + t.label)}" target="_blank" rel="noopener" aria-label="Ask on WhatsApp">💬</a></div>
-          </div>
-        </aside>
-        <div class="rail-wrap"><div class="rail jx-rail">${tabItems(t.key)}</div>
-          <button class="rail-btn prev" aria-label="Scroll left">‹</button><button class="rail-btn next" aria-label="Scroll right">›</button></div>
-      </div>`;
-    const rail = $('.jx-rail', panel);
-    $$('.rail-btn', panel).forEach(b => b.onclick = () => rail.scrollBy({ left: (b.classList.contains('prev') ? -1 : 1) * rail.clientWidth * .8, behavior: 'smooth' }));
-    const upd = () => { $('.prev', panel).disabled = rail.scrollLeft < 8; $('.next', panel).disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8; };
-    rail.addEventListener('scroll', upd, { passive: true }); requestAnimationFrame(upd);
-    initSlides(panel); wireVideos(panel);
-    if (!reduce) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
-  };
-  tabsEl.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); });
-  tabsEl.addEventListener('keydown', e => {
-    const i = TABS.findIndex(t => t.key === current), d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
-    e.preventDefault(); showTab(TABS[(i + d + TABS.length) % TABS.length].key, true);
-  });
-  // any link to #j-<tab> (hero finder, nav, footer) opens that tab
-  const toJourneys = (smooth = !reduce) => scrollTo({ top: $('#journeys').getBoundingClientRect().top + scrollY - (innerWidth > 860 ? 70 : 10), behavior: smooth ? 'smooth' : 'auto' });
-  const goTab = key => { showTab(key); toJourneys(); };
-  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#j-"]'); if (a) { e.preventDefault(); goTab(a.getAttribute('href').slice(3)); history.replaceState(null, '', a.getAttribute('href')); } });
-  showTab(location.hash.startsWith('#j-') ? location.hash.slice(3) : 'trek');
-  if (location.hash.startsWith('#j-')) setTimeout(() => toJourneys(false), 50);
 
   /* ---------- about: own photos, segmented text, why ---------- */
   $('#ownSlides').dataset.list = D.gallery.map(g => `assets/img/${g.img}.jpg`).join('|');
@@ -175,6 +177,7 @@
   $('#tripSelect').insertAdjacentHTML('beforeend', groups.map(([l, c]) => `<optgroup label="${l}">${D.packages.filter(t => t.cat === c).map(t => `<option>${t.name}</option>`).join('')}</optgroup>`).join('')
     + `<optgroup label="More journeys">${(D.extras || []).map(t => `<option>${t.name}</option>`).join('')}</optgroup><optgroup label="Nature volunteer trips">${(D.volunteer || []).map(t => `<option>${t.name}</option>`).join('')}</optgroup><option>Research / documentary project</option><option>A custom trip</option>`);
 
+  const hcv = $('#heroCardVideo'); if (hcv) hcv.dataset.video = V['hero-card'] || '';
   initSlides();
   wireVideos(document);
 
@@ -270,7 +273,7 @@
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && modal.classList.contains('open')) close();
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.jc')) { e.preventDefault(); e.target.dataset.id ? open(e.target.dataset.id) : openInfo(e.target.dataset.info); }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.vc')) { e.preventDefault(); e.target.dataset.id ? open(e.target.dataset.id) : openInfo(e.target.dataset.info); }
   });
 
   /* ---------- nav + sticky CTA + reveal safety net ---------- */

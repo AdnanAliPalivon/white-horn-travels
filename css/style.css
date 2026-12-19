@@ -1109,3 +1109,123 @@ main{overflow-x:clip}
   .f3 .foot-bottom{margin-top:14px;flex-direction:column;font-size:.74rem}
 }
 .ab-grid>*{min-width:0}
+
+/* =====================================================================
+   v4 · VIDEO-LED LAYOUT: sharp hero + video card, service cards, one section per service
+   ===================================================================== */
+/* hero: sharp, full-resolution video (no blur, no upscaling) */
+.hero .hero-bg{inset:0;width:100%;height:100%;object-fit:cover;filter:none;transform:none;animation:heroIn 1.6s var(--ease-out) both}
+@keyframes heroIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.hero::before{background:linear-gradient(180deg,rgba(10,20,14,.5) 0%,rgba(10,20,14,.05) 32%,rgba(10,20,14,.15) 58%,rgba(10,20,14,.78) 100%),radial-gradient(ellipse at 18% 70%,rgba(10,20,14,.45),transparent 60%)}
+.h3-grid{grid-template-columns:1fr 270px;padding:150px 0 90px}
+.h3 .hero-card{justify-self:end;width:270px;max-width:none}
+.hero-card .vwrap{position:relative}
+.hero-card .vc-bg{position:relative;aspect-ratio:9/13;border-radius:20px;overflow:hidden;background:#24372a}
+.hero-card .vc-bg .slides{position:absolute;inset:0}
+.hero-card .vc-bg .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-card .pin{z-index:3}
+
+/* shared: media layer for every video card */
+.vc-bg{position:absolute;inset:0;background:#24372a}
+.vc-bg .slides{position:absolute;inset:0}
+.vc-bg .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vc-bg .slides .dots{display:none}
+.vc-bg .tile-video{transition:opacity 1s var(--ease-out),transform 6s linear}
+
+/* what would you like to do? */
+.svcs{padding:84px 0 76px;scroll-margin-top:70px}
+.svcs-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:32px}
+.svcs-head .section-title{font-size:clamp(2rem,3.6vw,3rem)}
+.svcs-head p{max-width:42ch;color:var(--ink-2)}
+.sv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sv{position:relative;aspect-ratio:3/4.3;border-radius:26px;overflow:hidden;color:#fff;isolation:isolate;box-shadow:var(--shadow-sm);transition:transform var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out)}
+.sv .vc-bg::after,.vc .vc-bg::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(8,16,11,.45) 0%,rgba(8,16,11,0) 26%,rgba(8,16,11,0) 46%,rgba(8,16,11,.86) 100%)}
+.sv-ic{position:absolute;z-index:3;top:16px;left:16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3)}
+.sv-bot{position:absolute;z-index:3;left:20px;right:20px;bottom:20px}
+.sv-bot small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:4px}
+.sv-bot h3{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.05;letter-spacing:-.02em}
+.sv-meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25);font-size:.85rem}
+.sv-meta b{font-size:1.05rem}
+.sv-meta i{font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;transition:transform var(--dur) var(--ease-out)}
+
+/* one section per service */
+.svc{padding:76px 0 64px;scroll-margin-top:60px}
+.svc.alt{background:var(--paper-2)}
+.svc.dark{background:var(--forest);color:#fff}
+.svc-head{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;align-items:end;margin-bottom:28px}
+.svc-letter{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--moss);margin-bottom:10px}
+.svc.dark .svc-letter{color:var(--lime)}
+.svc-title h2{font-size:clamp(2rem,3.6vw,3.1rem);line-height:1.04;letter-spacing:-.03em;font-weight:700;max-width:16ch}
+.svc-side p{color:var(--ink-2);font-size:1rem;max-width:58ch}
+.svc.dark .svc-side p{color:rgba(255,255,255,.8)}
+.svc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.svc-chips span{font-size:.76rem;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--white);border:1px solid var(--line)}
+.svc-cta{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.svc-count{font-size:.82rem;font-weight:600;color:var(--mute);margin-left:6px}
+.svc.dark .svc-count{color:rgba(255,255,255,.6)}
+.svc-note{margin-top:14px;font-size:.84rem;color:var(--mute);border-left:2px solid var(--lime);padding-left:12px;max-width:80ch}
+.svc.dark .svc-note{color:rgba(255,255,255,.7)}
+.vc-rail{gap:16px;padding:4px 2px 14px;align-items:stretch}
+.svc .rail-btn{top:calc(50% - 34px)}
+.svc .rail-btn.prev{left:-16px}.svc .rail-btn.next{right:-16px}
+.svc .rail-btn:disabled{opacity:0;pointer-events:none}
+
+/* the immersive trip card */
+.vc{position:relative;flex:0 0 300px;height:450px;scroll-snap-align:start;border-radius:24px;overflow:hidden;color:#fff;cursor:pointer;isolation:isolate;box-shadow:var(--shadow-sm);transition:transform var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out)}
+.vc:focus-visible,.sv:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.vc-top{position:absolute;z-index:3;top:14px;left:14px;right:14px;display:flex;gap:6px;flex-wrap:wrap}
+.chip.lime{background:var(--lime);color:var(--ink)}
+.vc-bot{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:18px 18px 16px}
+.vc-when{display:block;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.85);margin-bottom:6px}
+.vc h4{font-size:1.45rem;line-height:1.08;letter-spacing:-.02em;font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.vc p{font-size:.82rem;line-height:1.45;color:rgba(255,255,255,.86);margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vc-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.22)}
+.vc .price{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;line-height:1}
+.vc .price small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:3px}
+.vc-btns{display:flex;align-items:center;gap:12px}
+.vc .lnk{color:#fff;text-decoration-color:rgba(255,255,255,.45)}
+.vc-info h4{font-size:1.55rem}
+.svc.dark .vc{box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+@media (hover:hover) and (pointer:fine){
+  .vc:hover,.sv:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .vc:hover .slides img.on,.sv:hover .slides img.on,.vc:hover .tile-video,.sv:hover .tile-video{transform:scale(1.06)}
+  .sv:hover .sv-meta i{transform:translateX(4px)}
+  .vc .vc-bot p{max-height:2.9em}
+}
+
+/* responsive */
+@media (max-width:1080px){
+  .sv-grid{grid-template-columns:repeat(4,1fr);gap:12px}
+  .sv-bot{left:14px;right:14px;bottom:14px}
+  .sv-meta{font-size:.76rem}
+  .sv-meta i{width:30px;height:30px}
+  .svc-head{gap:16px 36px}
+}
+@media (max-width:860px){
+  .h3-grid{grid-template-columns:1fr;padding:130px 0 64px}
+  .svcs{padding:52px 0 44px}
+  .svcs-head{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:20px}
+  .sv-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .sv{aspect-ratio:3/4;border-radius:20px}
+  .sv-ic{width:38px;height:38px;font-size:1.05rem;top:12px;left:12px}
+  .sv-bot h3{font-size:1.3rem}
+  .svc{padding:48px 0 40px}
+  .svc-head{grid-template-columns:1fr;margin-bottom:18px}
+  .svc-title h2{font-size:1.9rem}
+  .svc .rail-btn{display:none}
+  .vc-rail{margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px}
+  .vc{flex-basis:76vw;max-width:320px;height:430px}
+}
+@media (max-width:560px){
+  .vc-rail{margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}
+  .svc-side p{font-size:.92rem}
+  .svc-chips{display:none}
+  .sv-bot small{font-size:.6rem}
+  .sv-meta{margin-top:8px;padding-top:8px}
+}
+.vc-when{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc{padding:64px 0 52px}
+.sv{aspect-ratio:3/4.1}
+.svcs{padding:76px 0 64px}
+@media (max-width:860px){.svc{padding:44px 0 36px}.sv{aspect-ratio:3/4}}
+@media (max-width:560px){.sv-bot small{display:none}.sv-bot h3{font-size:1.25rem}}

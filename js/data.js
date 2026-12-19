@@ -14,6 +14,36 @@ window.SITE = {
 
   packages: window.PACKAGES || [],
 
+  /* ---------------- VIDEOS: which stock clip plays behind which card (file names in assets/stock-video/) ----------------
+     Several names separated by | : the first one that exists is used. No match = photo slideshow only. */
+  heroVideo: 'hero-karakoram-gilgit-baltistan|hero-karakoram-hunza|hunza-autumn-kkh-aerial',
+  vids: {
+    'hero-card': 'generic-yaks',
+    'svc:trek': 'gilgit-baltistan-peaks', 'svc:sightseeing': 'hunza-altit-aerial', 'svc:culture': 'lahore-badshahi-drone',
+    'svc:climb': 'generic-mountaineers-snowy-ridge', 'svc:yak': 'generic-yaks', 'svc:wildlife': 'generic-ibex-snow-slope',
+    'svc:research': 'northern-pakistan-binoculars-explorer', 'svc:extra': 'attabad-drone',
+    // treks
+    'k2-base-camp-trek': 'gilgit-baltistan-peaks', 'shimshal-pass-trek': 'generic-mountains-river-aerial', 'thalle-la-trek': 'skardu-autumn-town-aerial',
+    'rakaposhi-base-camp-trek': 'rakaposhi-drone', 'nanga-parbat-base-camp-trek': 'nanga-parbat-fairy-meadows',
+    // sightseeing
+    'hunza-khunjerab-sightseeing': 'attabad-gorge', 'skardu-shangrila-deosai': 'skardu-katpana-cold-desert-aerial', 'grand-northern-pakistan': 'hunza-autumn-village-aerial',
+    'place:Deosai National Park': 'deosai-sheosar-lake', 'place:Rakaposhi viewpoints': 'rakaposhi-hunza-camp-view',
+    // culture
+    'gandhara-buddhist-heritage': 'mankiala-stupa-aerial', 'wakhi-culture-upper-hunza': 'pakistan-terraced-fields-blossom-aerial',
+    'traditional-cultures-north': 'skardu-autumn-town-aerial', 'lahore-heritage-addon': 'lahore-wazir-khan-mosque-interior',
+    'culture:buddhist': 'swat-river-valley-aerial', 'culture:wakhi': 'hunza-autumn-village-aerial',
+    // Shimshal Pamir, wildlife
+    'yak-safari-shimshal-pamir': 'generic-yaks', 'minglik-sar-climb': 'generic-mountaineers-snowy-ridge',
+    'wildlife-deosai': 'deosai-sheosar-lake', 'wildlife-khunjerab': 'generic-ibex-snow-slope',
+    // research & volunteer
+    research: 'northern-pakistan-binoculars-explorer', 'v-glaciers': 'generic-glacier-crevasse-aerial',
+    'v-snowleopard': 'generic-photographer-tripod-hilltop', 'v-orchard': 'hunza-orchard-rakaposhi-view',
+    // seasons & more
+    'season:0': 'generic-cherry-blossom-mountains', 'season:1': 'generic-mountaineers-snowy-ridge', 'season:2': 'hunza-autumn-kkh-aerial', 'season:3': 'hero-karakoram-gilgit-baltistan',
+    'hunza-blossom-spring': 'generic-cherry-blossom-mountains', 'autumn-colours': 'hunza-autumn-kkh-aerial',
+    'rush-lake': 'hunza-nagar-peaks-timelapse', 'food-culture': 'pakistan-tandoor-bread', 'family-honeymoon': 'rakaposhi-hunza-camp-view',
+  },
+
   /* ---------------- JOURNEY EXPLORER: one tab per service (A–G + seasons + more) ---------------- */
   tabs: [
     { key: 'trek', icon: '🥾', label: 'Trekking', letter: 'A · Trekking & Hiking', title: 'Explore the legendary mountains of Pakistan', media: ['k2-base-camp', 'baltoro-concordia', 'rakaposhi'],

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=24">
+<link rel="stylesheet" href="css/style.css?v=26">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%232e4a36'/%3E%3Cpath d='M6 29l9-13 5 7 4-5 10 11z' fill='%23d6e86a'/%3E%3Cpath d='M15 16l2.4 3.4-1.7-.6-1.5 1.5z' fill='%23fff'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -33,10 +33,11 @@
       <div>White Horn Travels<small>Discover the Extraordinary</small></div>
     </a>
     <nav class="nav-links" id="navLinks">
-      <a href="#j-trek">Trekking</a>
-      <a href="#j-culture">Culture</a>
-      <a href="#j-yak">Shimshal Pamir</a>
-      <a href="#j-wildlife">Wildlife</a>
+      <a href="#trekking">Trekking</a>
+      <a href="#sightseeing">Sightseeing</a>
+      <a href="#culture">Culture</a>
+      <a href="#shimshal">Shimshal Pamir</a>
+      <a href="#wildlife">Wildlife</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -47,7 +48,7 @@
 
 <main id="top">
 
-<!-- 1 · HERO + quick finder -->
+<!-- 1 · HERO -->
 <section class="hero h3">
   <div class="hero-media" id="heroMedia" aria-hidden="true">
     <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-poster.jpg">
@@ -66,29 +67,26 @@
         <a href="https://wa.me/923195881466" target="_blank" rel="noopener" class="btn btn-ghost">💬 WhatsApp us</a>
       </div>
     </div>
-    <div class="glass hero-facts">
-      <div><strong>5</strong><span>of the world's 14 peaks over 8,000 m are in northern Pakistan</span></div>
-      <div><strong>8,611</strong><span>metres: K2, the second-highest mountain on Earth</span></div>
-      <div><strong>26</strong><span>ready-made journeys, or one planned just for you</span></div>
-    </div>
-  </div>
-  <div class="wrap finder-wrap">
-    <p class="finder-lbl">What would you like to do?</p>
-    <div class="finder" id="finder"></div>
+    <a href="#shimshal" class="hero-card" aria-label="Yak Safari in the Shimshal Pamir">
+      <div class="vwrap"><div class="vc-bg"><div class="slides" data-sets="yaks,shimshal-valley,shimshal-pass" data-interval="3000"></div><video class="tile-video" data-video="" id="heroCardVideo" muted loop playsinline preload="none" aria-hidden="true"></video></div><span class="pin">📍 Shimshal Pamir</span></div>
+      <div class="meta"><div><b>Yak Safari</b><small>Summer pastures · Jun – Sep</small></div><span class="go">→</span></div>
+    </a>
   </div>
 </section>
 
-<!-- 2 · JOURNEY EXPLORER (all services & packages) -->
-<section id="journeys" class="jx">
+<!-- 2 · WHAT WOULD YOU LIKE TO DO? (tall video cards) -->
+<section id="journeys" class="svcs">
   <div class="wrap">
-    <div class="jx-head">
-      <h2 class="section-title"><span class="script">Seven ways</span>to discover northern Pakistan</h2>
-      <p class="jx-sub">Pick an experience, open any trip for the day-by-day plan, and tap <b>Enquire</b>. We reply within a day.</p>
+    <div class="svcs-head rv">
+      <h2 class="section-title"><span class="script">What would you like to do?</span>Seven ways to discover northern Pakistan</h2>
+      <p>Pick an experience to see every journey, with prices. Open any trip for the day-by-day plan, then tap <b>Enquire</b>. We reply within a day.</p>
     </div>
-    <div class="jx-tabs" role="tablist" id="jxTabs" aria-label="Types of journey"></div>
-    <div class="jx-panel" id="jxPanel" role="tabpanel"></div>
+    <div class="sv-grid" id="svcGrid"></div>
   </div>
 </section>
+
+<!-- 3 · ONE SECTION PER SERVICE (rendered from js/data.js) -->
+<div id="sections"></div>
 
 <!-- 3 · ABOUT + WHY -->
 <section id="about" class="ab">
@@ -153,7 +151,7 @@
 <footer class="f3">
   <div class="wrap f3-row">
     <a href="#top" class="logo"><svg viewBox="0 0 40 40" aria-hidden="true" style="width:34px"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 28l8.5-12 5 7 4-5.5L33 28z" fill="#d6e86a"/></svg><div>White Horn Travels<small>Discover the Extraordinary</small></div></a>
-    <nav class="f3-links"><a href="#j-trek">Trekking</a><a href="#j-sightseeing">Sightseeing</a><a href="#j-culture">Culture</a><a href="#j-climb">Climbing</a><a href="#j-yak">Yak safari</a><a href="#j-wildlife">Wildlife</a><a href="#j-research">Research</a><a href="#j-seasons">When to go</a></nav>
+    <nav class="f3-links"><a href="#trekking">Trekking</a><a href="#sightseeing">Sightseeing</a><a href="#culture">Culture</a><a href="#shimshal">Climbing</a><a href="#shimshal">Yak safari</a><a href="#wildlife">Wildlife</a><a href="#research">Research</a><a href="#seasons">When to go</a></nav>
     <div class="socials"><a href="#contact">Instagram</a><a href="#contact">Facebook</a><a href="#contact">LinkedIn</a></div>
   </div>
   <div class="wrap foot-bottom"><span>© 2026 White Horn Travels · Prices are indicative per person · <a href="credits.html">Photo & video credits</a></span><span>✉️ <a href="mailto:whitehorntravels@gmail.com">whitehorntravels@gmail.com</a> · 💬 <a href="https://wa.me/923195881466" target="_blank" rel="noopener">+92 319 5881466</a></span></div>
@@ -163,9 +161,9 @@
 <a href="https://wa.me/923195881466" target="_blank" rel="noopener" class="wa-fab" id="waFab" aria-label="Chat with us on WhatsApp">💬<span>Chat with us</span></a>
 <div class="m-cta" id="mCta"><a class="btn btn-wa" href="https://wa.me/923195881466" target="_blank" rel="noopener">💬 WhatsApp</a><a href="#contact" class="btn btn-lime">Plan my trip</a></div>
 
-<script src="js/media.js?v=24"></script>
-<script src="js/packages.js?v=24"></script>
-<script src="js/data.js?v=24"></script>
-<script src="js/main.js?v=24"></script>
+<script src="js/media.js?v=26"></script>
+<script src="js/packages.js?v=26"></script>
+<script src="js/data.js?v=26"></script>
+<script src="js/main.js?v=26"></script>
 </body>
 </html>
